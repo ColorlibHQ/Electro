@@ -1,26 +1,9 @@
 {
   "sections": {
-    "page-header": {
-      "type": "page-header",
-      "settings": {
-        "height": 300,
-        "overlay_opacity": 35,
-        "alignment": "left",
-        "show_breadcrumb": true,
-        "color_scheme": "scheme_2"
-      }
-    },
     "main": {
       "type": "main-list-collections",
-      "settings": {
-        "image_ratio": "portrait",
-        "color_scheme": "scheme_1",
-        "show_title": false
-      }
+      "settings": { "image_ratio": "portrait", "color_scheme": "scheme_1" }
     }
   },
-  "order": [
-    "page-header",
-    "main"
-  ]
+  "order": ["main"]
 }

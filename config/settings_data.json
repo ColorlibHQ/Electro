@@ -68,7 +68,6 @@
     "card_hover_image": true,
     "card_show_vendor": true,
     "card_show_rating": true,
-    "star_color": "#f5a623",
     "card_quick_add": true,
     "card_show_swatches": true,
     "cart_type": "drawer",
@@ -86,8 +85,8 @@
     "social_pinterest_link": "",
     "social_youtube_link": "",
     "social_x_link": "",
-    "sections": {},
-    "blocks": {}
+    "cart_show_installments": true,
+    "card_layout": "spaced"
   },
   "presets": {
     "Electro": {
@@ -159,7 +158,6 @@
       "card_hover_image": true,
       "card_show_vendor": true,
       "card_show_rating": true,
-      "star_color": "#f5a623",
       "card_quick_add": true,
       "card_show_swatches": true,
       "cart_type": "drawer",
@@ -176,7 +174,9 @@
       "social_facebook_link": "",
       "social_pinterest_link": "",
       "social_youtube_link": "",
-      "social_x_link": ""
+      "social_x_link": "",
+      "cart_show_installments": true,
+      "card_layout": "spaced"
     }
   }
 }

@@ -1,3 +1,6 @@
-README.md
-CHANGELOG.md
+.git/
 .github/
+node_modules/
+*.md
+!README.md
+.DS_Store

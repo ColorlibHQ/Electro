@@ -1,0 +1,29 @@
+{%- comment -%}
+  Where this page sits in the shop, with BreadcrumbList data for search results.
+  Usage: {% render 'breadcrumbs', parent_title: collection.title, parent_url: collection.url, title: product.title %}
+{%- endcomment -%}
+<nav class="breadcrumbs" aria-label="{{ 'general.breadcrumb.label' | t }}">
+  <ol class="breadcrumbs__list">
+    <li><a href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t }}</a></li>
+    {%- if parent_title != blank -%}
+      <li><a href="{{ parent_url }}">{{ parent_title | escape }}</a></li>
+    {%- endif -%}
+    <li aria-current="page">{{ title | escape }}</li>
+  </ol>
+</nav>
+
+{%- assign last = 2 -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": {{ 'general.breadcrumb.home' | t | json }}, "item": {{ request.origin | append: routes.root_url | json }} },
+      {%- if parent_title != blank -%}
+        {%- assign last = 3 -%}
+        { "@type": "ListItem", "position": 2, "name": {{ parent_title | json }}, "item": {{ request.origin | append: parent_url | json }} },
+      {%- endif -%}
+      { "@type": "ListItem", "position": {{ last }}, "name": {{ title | json }} }
+    ]
+  }
+</script>

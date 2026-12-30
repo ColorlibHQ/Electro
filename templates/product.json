@@ -1,17 +1,5 @@
 {
   "sections": {
-    "page-header": {
-      "type": "page-header",
-      "settings": {
-        "height": 260,
-        "overlay_opacity": 35,
-        "alignment": "left",
-        "show_breadcrumb": true,
-        "color_scheme": "scheme_2",
-        "heading": "Product details",
-        "use_as_page_title": false
-      }
-    },
     "main": {
       "type": "main-product",
       "blocks": {
@@ -28,7 +16,8 @@
         "price": {
           "type": "price",
           "settings": {
-            "show_tax_note": true
+            "show_tax_note": true,
+            "show_installments": true
           }
         },
         "variant-picker": {
@@ -44,7 +33,9 @@
         "buy-buttons": {
           "type": "buy-buttons",
           "settings": {
-            "show_dynamic_checkout": true
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true,
+            "show_pickup_availability": true
           }
         },
         "inventory": {
@@ -64,12 +55,17 @@
             "content": "<p>Free standard shipping on orders over $100. Returns accepted within 30 days.</p>"
           }
         },
-        "specs": {
-          "type": "specs",
+        "size-guide": {
+          "type": "size-guide",
           "settings": {
-            "heading": "Full specification",
-            "metafield_key": "table",
-            "open": true
+            "label": "Size guide"
+          }
+        },
+        "care": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Fabric and care",
+            "content": "<p>Wash cool, inside out, and dry flat. Press on low through a cloth.</p>"
           }
         }
       },
@@ -77,16 +73,17 @@
         "vendor",
         "title",
         "price",
+        "description",
         "variant-picker",
+        "size-guide",
         "quantity",
         "buy-buttons",
         "inventory",
-        "description",
-        "specs",
-        "shipping"
+        "shipping",
+        "care"
       ],
       "settings": {
-        "media_layout": "stacked",
+        "media_layout": "grid",
         "media_ratio": "portrait",
         "sticky_info": true,
         "color_scheme": "scheme_1"
@@ -95,8 +92,8 @@
     "related": {
       "type": "product-recommendations",
       "settings": {
-        "heading": "You may also like",
-        "heading_size": "h3",
+        "heading": "Goes well with",
+        "heading_size": "h2",
         "products_to_show": 4,
         "columns": 4,
         "color_scheme": "scheme_1"
@@ -104,7 +101,6 @@
     }
   },
   "order": [
-    "page-header",
     "main",
     "related"
   ]
