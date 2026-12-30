@@ -1,0 +1,223 @@
+{%- comment -%}
+  An uneven grid of promotions. Each tile shows one picture and one figure worth remembering.
+  A tile takes its picture, link and price from the chosen product unless they are set by hand.
+{%- endcomment -%}
+{%- liquid
+  assign title_tag = 'h3'
+  if section.settings.heading == blank
+    assign title_tag = 'h2'
+  endif
+-%}
+<section class="section section--promos color-{{ section.settings.color_scheme }} color-scheme">
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <div class="section-header">
+        <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
+      </div>
+    {%- endif -%}
+
+    <div class="promos">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign product = block.settings.product
+          assign image = block.settings.image | default: product.featured_image
+          assign link = block.settings.link | default: product.url
+          assign fallback_title = 'onboarding.product_title' | t
+          assign title = block.settings.heading | default: product.title | default: fallback_title
+          case block.settings.size
+            when 'large'
+              assign sizes = '(min-width: 990px) 56vw, 100vw'
+            when 'wide'
+              assign sizes = '(min-width: 990px) 25vw, 100vw'
+            else
+              assign sizes = '(min-width: 990px) 21vw, 50vw'
+          endcase
+          assign loading = 'lazy'
+          assign priority = 'auto'
+          if section.index == 1 and forloop.first
+            assign loading = 'eager'
+            assign priority = 'high'
+          endif
+        -%}
+        <article class="promo promo--{{ block.settings.size }}" {{ block.shopify_attributes }}>
+          <div class="promo__media">
+            {%- if image != blank -%}
+              {{ image | image_url: width: 1800 | image_tag: loading: loading, fetchpriority: priority, widths: '300, 450, 600, 900, 1200, 1500, 1800', sizes: sizes, alt: image.alt }}
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+
+          <div class="promo__text">
+            {%- if block.settings.figure != blank -%}
+              <p class="promo__figure figure">
+                {{ block.settings.figure | escape }}
+                {%- if block.settings.unit != blank -%}<span class="figure__unit">{{ block.settings.unit | escape }}</span>{%- endif -%}
+              </p>
+            {%- endif -%}
+            <div class="promo__copy">
+              {%- if title != blank -%}
+                <{{ title_tag }} class="promo__title">
+                  {%- if link != blank -%}<a href="{{ link }}">{{ title | escape }}</a>{%- else -%}{{ title | escape }}{%- endif -%}
+                </{{ title_tag }}>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}
+                <p>{{ block.settings.text | escape }}</p>
+              {%- endif -%}
+              {%- if product != blank and block.settings.show_price -%}
+                {% render 'price', product: product %}
+              {%- endif -%}
+            </div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.promo-grid.name",
+  "tag": "div",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.promo-grid.settings.heading.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.promo-grid.settings.heading_size.label",
+      "options": [
+        {
+          "value": "h3",
+          "label": "t:sections.promo-grid.settings.heading_size.options__1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.promo-grid.settings.heading_size.options__2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.promo-grid.settings.heading_size.options__3.label"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.promo-grid.settings.color_scheme.label",
+      "default": "scheme_1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promo",
+      "name": "t:sections.promo-grid.blocks.promo.name",
+      "settings": [
+        {
+          "type": "select",
+          "id": "size",
+          "label": "t:sections.promo-grid.blocks.promo.settings.size.label",
+          "info": "t:sections.promo-grid.blocks.promo.settings.size.info",
+          "options": [
+            {
+              "value": "large",
+              "label": "t:sections.promo-grid.blocks.promo.settings.size.options__1.label"
+            },
+            {
+              "value": "wide",
+              "label": "t:sections.promo-grid.blocks.promo.settings.size.options__2.label"
+            },
+            {
+              "value": "small",
+              "label": "t:sections.promo-grid.blocks.promo.settings.size.options__3.label"
+            }
+          ],
+          "default": "small"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:sections.promo-grid.blocks.promo.settings.product.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_price",
+          "label": "t:sections.promo-grid.blocks.promo.settings.show_price.label",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "figure",
+          "label": "t:sections.promo-grid.blocks.promo.settings.figure.label",
+          "info": "t:sections.promo-grid.blocks.promo.settings.figure.info"
+        },
+        {
+          "type": "text",
+          "id": "unit",
+          "label": "t:sections.promo-grid.blocks.promo.settings.unit.label",
+          "info": "t:sections.promo-grid.blocks.promo.settings.unit.info"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.promo-grid.blocks.promo.settings.heading.label",
+          "info": "t:sections.promo-grid.blocks.promo.settings.heading.info"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.promo-grid.blocks.promo.settings.text.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.promo-grid.blocks.promo.settings.image.label",
+          "info": "t:sections.promo-grid.blocks.promo.settings.image.info"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.promo-grid.blocks.promo.settings.link.label",
+          "info": "t:sections.promo-grid.blocks.promo.settings.link.info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.promo-grid.presets.preset__1.name",
+      "blocks": [
+        {
+          "type": "promo",
+          "settings": {
+            "size": "large"
+          }
+        },
+        {
+          "type": "promo",
+          "settings": {
+            "size": "wide"
+          }
+        },
+        {
+          "type": "promo",
+          "settings": {
+            "size": "small"
+          }
+        },
+        {
+          "type": "promo",
+          "settings": {
+            "size": "small"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

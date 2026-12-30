@@ -1,0 +1,44 @@
+{%- comment -%}
+  Up to four figures that decide the purchase, from the product metafield specs.figures:
+  a list of short texts such as "Battery: 14.2 h".
+{%- endcomment -%}
+{%- assign figures = product.metafields.specs.figures.value -%}
+{%- if figures != blank -%}
+  <dl class="key-figures" {{ block.shopify_attributes }}>
+    {%- for figure in figures limit: 4 -%}
+      {%- liquid
+        assign label = figure | split: ': ' | first
+        assign prefix = label | append: ': '
+        assign value = figure | remove_first: prefix
+        assign words = value | split: ' '
+      -%}
+      <div>
+        <dt>{{ label | escape }}</dt>
+        <dd class="figure">
+          {%- if words.size == 2 -%}
+            {{ words.first | escape }}<span class="figure__unit">{{ words.last | escape }}</span>
+          {%- else -%}
+            {{ value | escape }}
+          {%- endif -%}
+        </dd>
+      </div>
+    {%- endfor -%}
+  </dl>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.key-figures.name",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:blocks.key-figures.settings.paragraph__1.content"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.key-figures.presets.preset__1.name"
+    }
+  ]
+}
+{% endschema %}

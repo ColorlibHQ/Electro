@@ -1,0 +1,54 @@
+{%- comment -%} The part of a product page that needs room: specification, box contents, manuals. {%- endcomment -%}
+{%- capture blocks -%}{% content_for 'blocks' %}{%- endcapture -%}
+{%- assign text = blocks | strip_html | strip -%}
+{%- if text != blank or blocks contains 'shopify-app-block' -%}
+  <section class="section section--details color-{{ section.settings.color_scheme }} color-scheme">
+    <div class="page-width">
+      <div class="details">{{ blocks }}</div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.product-details.name",
+  "tag": "div",
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.product-details.settings.color_scheme.label",
+      "default": "scheme_1"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "presets": [
+    {
+      "name": "t:sections.product-details.presets.preset__1.name",
+      "blocks": [
+        {
+          "type": "specs"
+        },
+        {
+          "type": "in-the-box"
+        },
+        {
+          "type": "downloads"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

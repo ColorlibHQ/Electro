@@ -1,0 +1,140 @@
+{%- comment -%} Entry points for people who know the job, not the model. Each one opens a collection. {%- endcomment -%}
+<section class="section color-{{ section.settings.color_scheme }} color-scheme">
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <div class="section-header">
+        <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
+      </div>
+    {%- endif -%}
+
+    <ul class="needs" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign collection = block.settings.collection
+          assign link = block.settings.link | default: collection.url | default: routes.collections_url
+          assign title = block.settings.heading | default: collection.title
+          assign lines = block.settings.criteria | newline_to_br | split: '<br />'
+        -%}
+        <li class="need" {{ block.shopify_attributes }}>
+          <h3 class="need__title"><a href="{{ link }}">{{ title | escape }}</a></h3>
+          {%- if lines.size > 0 -%}
+            <ul class="need__criteria" role="list">
+              {%- for line in lines -%}
+                <li>{{ line | strip | escape }}</li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          <p class="need__more">
+            {%- if collection != blank -%}{{ 'general.filters.product_count' | t: count: collection.all_products_count }}{%- endif -%}
+            {% render 'icon', name: 'arrow-right' %}
+          </p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.shop-by-need.name",
+  "tag": "div",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.shop-by-need.settings.heading.label",
+      "default": "What do you need it for?"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.shop-by-need.settings.heading_size.label",
+      "options": [
+        {
+          "value": "h3",
+          "label": "t:sections.shop-by-need.settings.heading_size.options__1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.shop-by-need.settings.heading_size.options__2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.shop-by-need.settings.heading_size.options__3.label"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.shop-by-need.settings.color_scheme.label",
+      "default": "scheme_1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "need",
+      "name": "t:sections.shop-by-need.blocks.need.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.shop-by-need.blocks.need.settings.heading.label",
+          "default": "For travel"
+        },
+        {
+          "type": "textarea",
+          "id": "criteria",
+          "label": "t:sections.shop-by-need.blocks.need.settings.criteria.label",
+          "info": "t:sections.shop-by-need.blocks.need.settings.criteria.info",
+          "default": "Under 1.3 kg\n12 hours or more on battery"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.shop-by-need.blocks.need.settings.collection.label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.shop-by-need.blocks.need.settings.link.label",
+          "info": "t:sections.shop-by-need.blocks.need.settings.link.info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.shop-by-need.presets.preset__1.name",
+      "blocks": [
+        {
+          "type": "need"
+        },
+        {
+          "type": "need",
+          "settings": {
+            "heading": "For video editing",
+            "criteria": "32 GB of memory or more\nColor-accurate screen"
+          }
+        },
+        {
+          "type": "need",
+          "settings": {
+            "heading": "For a quiet desk",
+            "criteria": "No fan, or under 25 dB\nSilent keys"
+          }
+        },
+        {
+          "type": "need",
+          "settings": {
+            "heading": "For a first setup",
+            "criteria": "Under $500\nWorks out of the box"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,18 +1,13 @@
 {%- comment -%}
-  Specification table — the block an electronics listing lives or dies on.
+  Specification table, filled from a product metafield because the values differ per product.
+  Two shapes are accepted:
 
-  Rows come from a product metafield rather than block settings, because the
-  values differ per product and a merchant should not have to rebuild the block
-  on every one. Two shapes are accepted:
+    JSON        [{"group": "Display", "rows": [{"label": "Panel", "value": "14 in OLED"}]}]
+                or, without groups, [{"label": "Panel", "value": "14 in OLED"}]
+    text list   "Display", "Panel: 14 in OLED", "Refresh rate: 120 Hz"
+                An entry without a colon starts a new group.
 
-    metafield type `json`  -> [{"label": "Display", "value": "14in 2.8K OLED"}, …]
-    metafield type `list.single_line_text_field` -> ["Display: 14in 2.8K OLED", …]
-
-  The second is the one a merchant can fill in without touching JSON, so it is
-  worth supporting: everything before the first colon is the label.
-
-  With no metafield set the block renders nothing at all rather than an empty
-  table, so a store that has not filled it in yet does not show a broken shell.
+  Without the metafield nothing is printed.
 {%- endcomment -%}
 
 {%- liquid
@@ -21,39 +16,52 @@
 -%}
 
 {%- if rows != blank -%}
-  <details class="product__accordion" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
-    <summary>
-      {{ block.settings.heading | escape }}
-      {% render 'icon', name: 'chevron-down' %}
-    </summary>
-    <div class="table-wrap">
-      <table class="spec-table">
-        <caption class="visually-hidden">
-          {{ 'products.product.spec_table_caption' | t: title: product.title }}
-        </caption>
-        <tbody>
+  <div class="detail" {{ block.shopify_attributes }}>
+    <h2 class="detail__title">{{ block.settings.heading | escape }}</h2>
+    <div class="detail__body">
+      <div class="spec-groups">
+        {%- if rows.first.rows -%}
+          {%- for group in rows -%}
+            <table class="spec-table">
+              <caption>{{ group.group | escape }}</caption>
+              <tbody>
+                {%- for row in group.rows -%}
+                  {% render 'spec-row', row: row %}
+                {%- endfor -%}
+              </tbody>
+            </table>
+          {%- endfor -%}
+        {%- else -%}
+          {%- liquid
+            assign group_name = ''
+            assign group_rows = ''
+            assign fallback_name = 'products.product.spec_table_caption' | t: title: product.title | escape
+          -%}
           {%- for row in rows -%}
             {%- liquid
-              if row.label
-                assign label = row.label
-                assign value = row.value
-              else
-                assign parts = row | split: ': '
-                assign label = parts | first
-                assign value = row | remove_first: label | remove_first: ': '
+              assign is_row = false
+              if row.label or row contains ': '
+                assign is_row = true
               endif
             -%}
-            {%- if value != blank -%}
-              <tr>
-                <th scope="row">{{ label | escape }}</th>
-                <td>{{ value | escape }}</td>
-              </tr>
+            {%- if is_row -%}
+              {%- capture group_rows -%}{{ group_rows }}{% render 'spec-row', row: row %}{%- endcapture -%}
+            {%- endif -%}
+            {%- if forloop.last or is_row == false -%}
+              {%- if group_rows != blank -%}
+                <table class="spec-table">
+                  <caption{% if group_name == blank %} class="visually-hidden"{% endif %}>{{ group_name | default: fallback_name }}</caption>
+                  <tbody>{{ group_rows }}</tbody>
+                </table>
+              {%- endif -%}
+              {%- assign group_rows = '' -%}
+              {%- assign group_name = row | escape -%}
             {%- endif -%}
           {%- endfor -%}
-        </tbody>
-      </table>
+        {%- endif -%}
+      </div>
     </div>
-  </details>
+  </div>
 {%- endif -%}
 
 {% schema %}
@@ -72,12 +80,6 @@
       "label": "t:blocks.specs.settings.metafield_key.label",
       "info": "t:blocks.specs.settings.metafield_key.info",
       "default": "table"
-    },
-    {
-      "type": "checkbox",
-      "id": "open",
-      "label": "t:blocks.specs.settings.open.label",
-      "default": true
     }
   ],
   "presets": [

@@ -1,0 +1,20 @@
+{%- comment -%}
+  Reads one specification row, given as {"label": …, "value": …} or as "Label: value".
+  Usage: {% render 'spec-row', row: row %}
+{%- endcomment -%}
+{%- liquid
+  if row.label
+    assign label = row.label
+    assign value = row.value
+  else
+    assign label = row | split: ': ' | first
+    assign prefix = label | append: ': '
+    assign value = row | remove_first: prefix
+  endif
+-%}
+{%- if value != blank and value != row -%}
+  <tr>
+    <th scope="row">{{ label | escape }}</th>
+    <td>{{ value | escape }}</td>
+  </tr>
+{%- endif -%}

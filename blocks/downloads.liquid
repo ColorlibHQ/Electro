@@ -1,0 +1,57 @@
+{%- comment -%}
+  Manuals and other files, from the product metafield specs.downloads. Two shapes are accepted:
+
+    list of files   the file's alt text is used as its name, or the file name without it
+    JSON            [{"label": "User manual", "url": "https://…", "note": "PDF, 2.4 MB"}]
+{%- endcomment -%}
+{%- assign files = product.metafields.specs.downloads.value -%}
+{%- if files != blank -%}
+  <div class="detail" {{ block.shopify_attributes }}>
+    <h2 class="detail__title">{{ block.settings.heading | escape }}</h2>
+    <ul class="detail__body download-list" role="list">
+      {%- for file in files -%}
+        {%- liquid
+          assign url = file.url
+          assign label = file.label | default: file.alt
+          if label == blank
+            assign label = url | split: '/' | last | split: '?' | first
+          endif
+        -%}
+        {%- if url != blank -%}
+          <li>
+            <a href="{{ url }}">
+              {% render 'icon', name: 'download' %}
+              <span>{{ label | escape }}</span>
+              {%- if file.note != blank -%}
+                <span class="download-list__note">{{ file.note | escape }}</span>
+              {%- endif -%}
+            </a>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.downloads.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blocks.downloads.settings.heading.label",
+      "default": "Manuals and downloads"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:blocks.downloads.settings.paragraph__1.content"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.downloads.presets.preset__1.name"
+    }
+  ]
+}
+{% endschema %}

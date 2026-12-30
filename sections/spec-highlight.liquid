@@ -1,0 +1,231 @@
+{%- comment -%}
+  One product in the middle, with short callouts at its sides. A line runs from each callout
+  into the picture. On phones the points are numbered and the callouts become a list.
+{%- endcomment -%}
+{%- liquid
+  assign product = section.settings.product
+  assign image = section.settings.image | default: product.featured_image
+  assign link = section.settings.link | default: product.url
+-%}
+<section class="section section--highlight color-{{ section.settings.color_scheme }} color-scheme">
+  <div class="page-width highlight-grid">
+    <div class="highlight__header">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="highlight__text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="highlight">
+      <div class="highlight__media{% if section.settings.fade_edges %} highlight__media--fade{% endif %}">
+        {%- if image != blank -%}
+          {{ image | image_url: width: 2000 | image_tag: loading: 'lazy', widths: '400, 700, 1000, 1400, 2000', sizes: '(min-width: 990px) 58vw, 100vw', alt: image.alt }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign x = block.settings.reach
+            if block.settings.side == 'right'
+              assign x = 100 | minus: block.settings.reach
+            endif
+          -%}
+          <span class="highlight__point" style="--x: {{ x }}%; --y: {{ block.settings.height }}%;" aria-hidden="true">{{ forloop.index }}</span>
+        {%- endfor -%}
+      </div>
+
+      <ol class="highlight__callouts" role="list">
+        {%- for block in section.blocks -%}
+          <li class="callout callout--{{ block.settings.side }}" style="--reach: {{ block.settings.reach }}; --y: {{ block.settings.height }}%;" {{ block.shopify_attributes }}>
+            {%- if block.settings.figure != blank -%}
+              <p class="figure">
+                {{ block.settings.figure | escape }}
+                {%- if block.settings.unit != blank -%}<span class="figure__unit">{{ block.settings.unit | escape }}</span>{%- endif -%}
+              </p>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+
+    {%- if link != blank and section.settings.button_label != blank -%}
+      <div class="highlight__action">
+        <a class="button" href="{{ link }}">{{ section.settings.button_label | escape }}</a>
+        {%- if product != blank -%}{% render 'price', product: product %}{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.spec-highlight.name",
+  "tag": "div",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.spec-highlight.settings.heading.label",
+      "default": "A closer look"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.spec-highlight.settings.heading_size.label",
+      "options": [
+        {
+          "value": "h3",
+          "label": "t:sections.spec-highlight.settings.heading_size.options__1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.spec-highlight.settings.heading_size.options__2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.spec-highlight.settings.heading_size.options__3.label"
+        }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:sections.spec-highlight.settings.text.label"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:sections.spec-highlight.settings.product.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.spec-highlight.settings.image.label",
+      "info": "t:sections.spec-highlight.settings.image.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "fade_edges",
+      "label": "t:sections.spec-highlight.settings.fade_edges.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.spec-highlight.settings.button_label.label",
+      "default": "See the product"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:sections.spec-highlight.settings.link.label",
+      "info": "t:sections.spec-highlight.settings.link.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.spec-highlight.settings.color_scheme.label",
+      "default": "scheme_3"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "callout",
+      "name": "t:sections.spec-highlight.blocks.callout.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "figure",
+          "label": "t:sections.spec-highlight.blocks.callout.settings.figure.label",
+          "default": "75%"
+        },
+        {
+          "type": "text",
+          "id": "unit",
+          "label": "t:sections.spec-highlight.blocks.callout.settings.unit.label"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.spec-highlight.blocks.callout.settings.text.label",
+          "default": "What this part does"
+        },
+        {
+          "type": "select",
+          "id": "side",
+          "label": "t:sections.spec-highlight.blocks.callout.settings.side.label",
+          "options": [
+            {
+              "value": "left",
+              "label": "t:sections.spec-highlight.blocks.callout.settings.side.options__1.label"
+            },
+            {
+              "value": "right",
+              "label": "t:sections.spec-highlight.blocks.callout.settings.side.options__2.label"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "range",
+          "id": "height",
+          "label": "t:sections.spec-highlight.blocks.callout.settings.height.label",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "reach",
+          "label": "t:sections.spec-highlight.blocks.callout.settings.reach.label",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "unit": "%",
+          "default": 20
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.spec-highlight.presets.preset__1.name",
+      "blocks": [
+        {
+          "type": "callout",
+          "settings": {
+            "height": 25
+          }
+        },
+        {
+          "type": "callout",
+          "settings": {
+            "height": 70
+          }
+        },
+        {
+          "type": "callout",
+          "settings": {
+            "side": "right",
+            "height": 25
+          }
+        },
+        {
+          "type": "callout",
+          "settings": {
+            "side": "right",
+            "height": 70
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

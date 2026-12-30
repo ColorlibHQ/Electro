@@ -1,0 +1,35 @@
+{%- comment -%} What the customer finds in the box, from the product metafield specs.in_the_box, a list of short texts. {%- endcomment -%}
+{%- assign items = product.metafields.specs.in_the_box.value -%}
+{%- if items != blank -%}
+  <div class="detail" {{ block.shopify_attributes }}>
+    <h2 class="detail__title">{{ block.settings.heading | escape }}</h2>
+    <ul class="detail__body box-list" role="list">
+      {%- for item in items -%}
+        <li>{% render 'icon', name: 'check' %}{{ item | escape }}</li>
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.in-the-box.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blocks.in-the-box.settings.heading.label",
+      "default": "In the box"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:blocks.in-the-box.settings.paragraph__1.content"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.in-the-box.presets.preset__1.name"
+    }
+  ]
+}
+{% endschema %}
