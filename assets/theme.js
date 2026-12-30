@@ -609,7 +609,8 @@ class PredictiveSearch extends HTMLElement {
     const category = this.querySelector('select');
     if (category) {
       // Show the department that limits these results, and leave an empty one out of the address.
-      if (window.location.pathname === new URL(category.form.action).pathname) {
+      const page = (path) => path.replace(/\/$/, '');
+      if (page(window.location.pathname) === page(new URL(category.form.action).pathname)) {
         const chosen = new URLSearchParams(window.location.search).getAll(category.name);
         if (chosen.length === 1) category.value = chosen[0];
       }

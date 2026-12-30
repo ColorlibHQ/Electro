@@ -1121,6 +1121,10 @@ carousel-nav { display: block; }
 .carousel-controls { display: flex; gap: 0.35rem; }
 .carousel-controls .icon-button { border: 1px solid rgb(var(--color-text) / 0.45); }
 
+@media screen and (max-width: 749px) {
+  .testimonials .carousel { margin-inline: calc(-1 * var(--page-gutter)); padding-inline: var(--page-gutter); scroll-padding-inline: var(--page-gutter); }
+}
+
 @media screen and (min-width: 750px) {
   .carousel > * { flex-basis: var(--carousel-item-desktop, 30%); }
 }
@@ -1388,9 +1392,11 @@ product-info { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem
 .product__description { color: rgb(var(--color-text) / 0.86); }
 .product__buy,
 .product__buy form { display: grid; gap: 0.6rem; }
+/* A sold-out variant cannot be bought with the express button either. */
+form:has([data-variant-id]:disabled) .shopify-payment-button { display: none; }
 product-info > :has(> .accordion) + :has(> .accordion) { margin-top: -1.1rem; }
 product-info > :has(> .accordion) + :has(> .accordion) > .accordion { border-top: 0; }
-product-info > .shopify-block:empty { display: none; }
+product-info > .shopify-block:not(:has(*)) { display: none; }
 
 .key-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.75rem, 1fr)); margin: 0; padding: 0 1px 1px 0; }
 .key-figures > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.35rem; margin: 0 -1px -1px 0; padding: 0.7rem 0.6rem 0.6rem; border: 1px solid rgb(var(--color-border)); }
