@@ -2,6 +2,12 @@
 
 All notable changes to the Electro Shopify theme.
 
+## Unreleased
+
+### Fixed
+- Unit prices read "$12.00 per 100 ml". The spaces around the amount were missing.
+- Star ratings: the filled part is worked out in an order that cannot round a whole rating down to zero.
+
 ## 2.0.0 — 2026-12-30
 
 ### Read before updating
