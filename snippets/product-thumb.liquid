@@ -1,0 +1,15 @@
+{%- comment -%}
+  Usage: {% render 'product-thumb', media: media, number: 2, current: false %}
+{%- endcomment -%}
+<li>
+  <a
+    href="#Media-{{ media.id }}"
+    class="gallery__thumb"
+    data-media-target="{{ media.id }}"
+    aria-label="{{ 'products.product.show_media' | t: number: number }}"
+    {% if current %}aria-current="true"{% endif %}
+  >
+    {{ media.preview_image | image_url: width: 200 | image_tag: loading: 'lazy', widths: '80, 160, 200', sizes: '5rem', alt: '' }}
+    {%- if media.media_type != 'image' -%}{% render 'icon', name: 'play' %}{%- endif -%}
+  </a>
+</li>

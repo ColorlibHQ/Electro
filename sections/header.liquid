@@ -1,140 +1,123 @@
 {%- liquid
   assign menu = section.settings.menu
-  assign is_home = false
+  assign departments = section.settings.departments_menu
   assign logo_tag = 'div'
   if request.page_type == 'index'
-    assign is_home = true
     assign logo_tag = 'h1'
   endif
 -%}
 
-<div
-  class="header-wrapper color-{{ section.settings.color_scheme }} color-scheme{% if section.settings.sticky %} header-wrapper--sticky{% endif %}{% if section.settings.show_bottom_border %} header-wrapper--border{% endif %}{% if section.settings.transparent_home and is_home %} header-wrapper--overlay{% endif %}"
->
-  <header class="header header--{{ section.settings.layout }} page-width">
-    <button type="button" class="icon-button header__menu-toggle" data-drawer-open="MenuDrawer" aria-label="{{ 'sections.header.open_menu' | t }}">
-      {% render 'icon', name: 'menu' %}
-    </button>
+{%- comment -%}
+  Two rows. The first one holds the search and stays on screen; the second scrolls away.
+  The section and <header> have no box of their own, so the first row can stick to the page.
+{%- endcomment -%}
+<header class="site-header">
+  <div class="header-wrapper color-{{ section.settings.color_scheme }} color-scheme{% if section.settings.sticky %} header-wrapper--sticky{% endif %}">
+    <div class="header page-width">
+      <button type="button" class="icon-button header__menu-toggle" data-drawer-open="MenuDrawer" aria-label="{{ 'sections.header.open_menu' | t }}">
+        {% render 'icon', name: 'menu' %}
+      </button>
 
-    <{{ logo_tag }} class="header__logo">
-      <a href="{{ routes.root_url }}">
-        {%- if settings.logo != blank -%}
-          {{
-            settings.logo
-            | image_url: width: 600
-            | image_tag:
-              widths: '120, 240, 360, 480, 600',
-              sizes: '(min-width: 750px) var(--logo-width), 120px',
-              alt: shop.name,
-              loading: 'eager'
-          }}
-        {%- else -%}
-          {{ shop.name }}
-        {%- endif -%}
-      </a>
-    </{{ logo_tag }}>
-
-    <nav class="nav" aria-label="{{ 'sections.header.menu' | t }}">
-      <ul class="nav__list" role="list">
-        {%- for link in menu.links -%}
-          <li class="nav__item">
-            <a href="{{ link.url }}" class="nav__link" {% if link.current %}aria-current="page"{% endif %}>
-              {{ link.title | escape }}
-            </a>
-
-            {%- if link.links.size > 0 -%}
-              {%- assign has_grandchildren = false -%}
-              {%- for child in link.links -%}
-                {%- if child.links.size > 0 -%}
-                  {%- assign has_grandchildren = true -%}
-                  {%- break -%}
-                {%- endif -%}
-              {%- endfor -%}
-
-              {%- if has_grandchildren -%}
-                <div class="mega-menu">
-                  <div class="mega-menu__inner page-width">
-                    <div class="mega-menu__grid">
-                      {%- for child in link.links -%}
-                        <div>
-                          <a href="{{ child.url }}" class="mega-menu__heading">{{ child.title | escape }}</a>
-                          {%- if child.links.size > 0 -%}
-                            <ul class="mega-menu__list" role="list">
-                              {%- for grandchild in child.links -%}
-                                <li><a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a></li>
-                              {%- endfor -%}
-                            </ul>
-                          {%- endif -%}
-                        </div>
-                      {%- endfor -%}
-                    </div>
-
-                    {%- if section.settings.mega_menu_images -%}
-                      {%- assign shown = 0 -%}
-                      <div class="mega-menu__media">
-                        {%- for child in link.links -%}
-                          {%- if child.type == 'collection_link' and child.object.featured_image != blank and shown < 2 -%}
-                            {%- assign shown = shown | plus: 1 -%}
-                            <a href="{{ child.url }}" class="mega-menu__card" tabindex="-1" aria-hidden="true">
-                              <span class="media media--portrait">
-                                {{
-                                  child.object.featured_image
-                                  | image_url: width: 600
-                                  | image_tag: loading: 'lazy', widths: '200, 300, 400, 600', sizes: '14rem', alt: ''
-                                }}
-                              </span>
-                              <span>{{ child.title | escape }}</span>
-                            </a>
-                          {%- endif -%}
-                        {%- endfor -%}
-                      </div>
-                    {%- endif -%}
-                  </div>
-                </div>
-              {%- else -%}
-                <ul class="nav__dropdown" role="list">
-                  {%- for child in link.links -%}
-                    <li>
-                      <a href="{{ child.url }}" {% if child.current %}aria-current="page"{% endif %}>{{ child.title | escape }}</a>
-                    </li>
-                  {%- endfor -%}
-                </ul>
-              {%- endif -%}
-            {%- endif -%}
-          </li>
-        {%- endfor -%}
-      </ul>
-    </nav>
-
-    <div class="header__actions">
-      {%- if section.settings.show_search -%}
-        <a
-          href="{{ routes.search_url }}"
-          class="icon-button"
-          data-drawer-open="SearchDrawer"
-          aria-label="{{ 'general.search.search' | t }}"
-        >
-          {% render 'icon', name: 'search' %}
+      <{{ logo_tag }} class="header__logo">
+        <a href="{{ routes.root_url }}">
+          {%- if settings.logo != blank -%}
+            {{
+              settings.logo
+              | image_url: width: 600
+              | image_tag:
+                widths: '120, 240, 360, 480, 600',
+                sizes: '(min-width: 750px) var(--logo-width), 120px',
+                alt: shop.name,
+                loading: 'eager'
+            }}
+          {%- else -%}
+            {{ shop.name }}
+          {%- endif -%}
         </a>
+      </{{ logo_tag }}>
+
+      <div class="header__search">
+        {% render 'search-form', id: 'HeaderSearch', categories: section.settings.search_categories %}
+      </div>
+
+      {%- if section.settings.phone != blank -%}
+        <p class="header__phone">
+          {{ section.settings.phone_label | escape }}
+          <a href="tel:{{ section.settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}">{{ section.settings.phone | escape }}</a>
+        </p>
       {%- endif -%}
 
-      {%- if shop.customer_accounts_enabled and section.settings.show_account -%}
-        <shopify-account class="header__account" menu="{{ section.settings.customer_account_menu.handle | default: 'customer-account-main-menu' }}">
-          <span class="icon-button" slot="signed-out-avatar">{% render 'icon', name: 'account' %}</span>
-        </shopify-account>
-      {%- endif -%}
+      <div class="header__actions">
+        {%- if shop.customer_accounts_enabled and section.settings.show_account -%}
+          <shopify-account class="header__account" menu="{{ section.settings.customer_account_menu.handle | default: 'customer-account-main-menu' }}">
+            <span class="icon-button" slot="signed-out-avatar">{% render 'icon', name: 'account' %}</span>
+          </shopify-account>
+        {%- endif -%}
 
-      <a
-        href="{{ routes.cart_url }}"
-        class="icon-button header__cart"
-        id="CartIconBubble"
-        {% if settings.cart_type == 'drawer' %}data-drawer-open="CartDrawer"{% endif %}
-      >
-        {% render 'cart-icon-bubble' %}
-      </a>
+        <a
+          href="{{ routes.cart_url }}"
+          class="icon-button header__cart"
+          id="CartIconBubble"
+          {% if settings.cart_type == 'drawer' %}data-drawer-open="CartDrawer"{% endif %}
+        >
+          {% render 'cart-icon-bubble' %}
+        </a>
+      </div>
     </div>
-  </header>
-</div>
+  </div>
+
+  {%- if departments != blank or menu != blank -%}
+    <div class="header-nav color-{{ section.settings.nav_color_scheme }} color-scheme">
+      <div class="header-nav__inner page-width">
+        {%- if departments != blank -%}
+          <details class="departments" data-menu-panel>
+            <summary class="departments__toggle">
+              {% render 'icon', name: 'menu' %}
+              {{ section.settings.departments_label | escape }}
+            </summary>
+            <nav class="departments__panel" aria-label="{{ section.settings.departments_label | escape }}">
+              {% render 'menu-columns', links: departments.links %}
+            </nav>
+          </details>
+        {%- endif -%}
+
+        <nav class="nav" aria-label="{{ 'sections.header.menu' | t }}">
+          <ul class="nav__list" role="list">
+            {%- for link in menu.links -%}
+              <li class="nav__item">
+                <a href="{{ link.url }}" class="nav__link" {% if link.current %}aria-current="page"{% endif %}>
+                  {{ link.title | escape }}
+                </a>
+
+                {%- if link.links.size > 0 -%}
+                  {%- assign has_grandchildren = false -%}
+                  {%- for child in link.links -%}
+                    {%- if child.links.size > 0 -%}
+                      {%- assign has_grandchildren = true -%}
+                      {%- break -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+
+                  {%- if has_grandchildren -%}
+                    <div class="mega-menu">{% render 'menu-columns', links: link.links %}</div>
+                  {%- else -%}
+                    <ul class="nav__dropdown" role="list">
+                      {%- for child in link.links -%}
+                        <li>
+                          <a href="{{ child.url }}" {% if child.current %}aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      </div>
+    </div>
+  {%- endif -%}
+</header>
 
 <dialog class="drawer drawer--left color-{{ section.settings.color_scheme }} color-scheme" id="MenuDrawer" aria-label="{{ 'sections.header.menu' | t }}">
   <div class="drawer__inner">
@@ -145,99 +128,76 @@
       </button>
     </header>
 
-    <nav class="drawer__body menu-drawer" aria-label="{{ 'sections.header.menu' | t }}">
-      <ul class="menu-drawer__list" role="list">
-        {%- for link in menu.links -%}
-          <li>
-            {%- if link.links.size > 0 -%}
-              <details>
-                <summary class="menu-drawer__link">
-                  {{ link.title | escape }}
-                  {% render 'icon', name: 'plus' %}
-                </summary>
-                <ul class="menu-drawer__sublist" role="list">
-                  <li><a href="{{ link.url }}">{{ 'sections.header.view_all' | t: title: link.title | escape }}</a></li>
-                  {%- for child in link.links -%}
-                    <li>
-                      <a href="{{ child.url }}">{{ child.title | escape }}</a>
-                      {%- if child.links.size > 0 -%}
-                        <ul class="menu-drawer__sublist" role="list">
-                          {%- for grandchild in child.links -%}
-                            <li><a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a></li>
-                          {%- endfor -%}
-                        </ul>
-                      {%- endif -%}
-                    </li>
-                  {%- endfor -%}
-                </ul>
-              </details>
-            {%- else -%}
-              <a class="menu-drawer__link" href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>
-            {%- endif -%}
-          </li>
-        {%- endfor -%}
-      </ul>
-    </nav>
+    <div class="drawer__body">
+      {%- if departments != blank -%}
+        <nav class="menu-drawer" aria-label="{{ section.settings.departments_label | escape }}">
+          {% render 'menu-drawer-links', links: departments.links %}
+        </nav>
+      {%- endif -%}
+      {%- if menu != blank -%}
+        <nav class="menu-drawer menu-drawer--second" aria-label="{{ 'sections.header.menu' | t }}">
+          {% render 'menu-drawer-links', links: menu.links %}
+        </nav>
+      {%- endif -%}
+    </div>
 
-    <footer class="drawer__footer">{% render 'localization-form', context: 'menu' %}</footer>
+    <footer class="drawer__footer">
+      {%- if section.settings.phone != blank -%}
+        <p>
+          {{ section.settings.phone_label | escape }}
+          <a href="tel:{{ section.settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}">{{ section.settings.phone | escape }}</a>
+        </p>
+      {%- endif -%}
+      {% render 'localization-form', context: 'menu' %}
+    </footer>
   </div>
 </dialog>
-
-{%- if section.settings.show_search -%}
-  <dialog class="drawer drawer--top color-{{ section.settings.color_scheme }} color-scheme" id="SearchDrawer" aria-label="{{ 'general.search.search' | t }}">
-    <div class="search-drawer page-width">
-      {% render 'search-form', id: 'DrawerSearch', autofocus: true %}
-      <button type="button" class="icon-button" data-drawer-close aria-label="{{ 'general.accessibility.close' | t }}">
-        {% render 'icon', name: 'close' %}
-      </button>
-    </div>
-  </dialog>
-{%- endif -%}
 
 {% schema %}
 {
   "name": "t:sections.header.name",
-  "class": "site-header",
+  "class": "header-section",
   "settings": [
     {
       "type": "link_list",
-      "id": "menu",
-      "label": "t:sections.header.settings.menu.label",
+      "id": "departments_menu",
+      "label": "t:sections.header.settings.departments_menu.label",
+      "info": "t:sections.header.settings.departments_menu.info",
       "default": "main-menu"
     },
     {
-      "type": "select",
-      "id": "layout",
-      "label": "t:sections.header.settings.layout.label",
-      "options": [
-        {
-          "value": "left",
-          "label": "t:sections.header.settings.layout.options__1.label"
-        },
-        {
-          "value": "center",
-          "label": "t:sections.header.settings.layout.options__2.label"
-        }
-      ],
-      "default": "left"
+      "type": "text",
+      "id": "departments_label",
+      "label": "t:sections.header.settings.departments_label.label",
+      "default": "All departments"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:sections.header.settings.menu.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "search_categories",
+      "label": "t:sections.header.settings.search_categories.label",
+      "info": "t:sections.header.settings.search_categories.info",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "phone_label",
+      "label": "t:sections.header.settings.phone_label.label",
+      "default": "Questions? Call us"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "t:sections.header.settings.phone.label"
     },
     {
       "type": "checkbox",
       "id": "sticky",
       "label": "t:sections.header.settings.sticky.label",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "transparent_home",
-      "label": "t:sections.header.settings.transparent_home.label",
-      "info": "t:sections.header.settings.transparent_home.info",
-      "default": false
-    },
-    {
-      "type": "checkbox",
-      "id": "show_search",
-      "label": "t:sections.header.settings.show_search.label",
       "default": true
     },
     {
@@ -253,23 +213,16 @@
       "default": "customer-account-main-menu"
     },
     {
-      "type": "checkbox",
-      "id": "mega_menu_images",
-      "label": "t:sections.header.settings.mega_menu_images.label",
-      "info": "t:sections.header.settings.mega_menu_images.info",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "show_bottom_border",
-      "label": "t:sections.header.settings.show_bottom_border.label",
-      "default": true
-    },
-    {
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "t:sections.header.settings.color_scheme.label",
-      "default": "scheme_1"
+      "default": "scheme_2"
+    },
+    {
+      "type": "color_scheme",
+      "id": "nav_color_scheme",
+      "label": "t:sections.header.settings.nav_color_scheme.label",
+      "default": "scheme_2"
     }
   ],
   "enabled_on": {

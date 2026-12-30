@@ -20,7 +20,8 @@
       <div class="section-header__actions">
         {%- if section.settings.show_view_all and collection != blank -%}
           <a href="{{ collection.url }}" class="text-link">
-            {{ section.settings.view_all_label | default: 'View all' | escape }}
+            {%- assign fallback_label = 'sections.blog.view_all' | t -%}
+            {{ section.settings.view_all_label | default: fallback_label | escape }}
           </a>
         {%- endif -%}
         {%- if section.settings.layout == 'carousel' -%}
@@ -29,6 +30,7 @@
       </div>
     </div>
 
+    {% if section.settings.layout == 'grid' %}<div class="page-width">{% endif %}
     <div
       class="{% if section.settings.layout == 'carousel' %}carousel carousel--products{% else %}grid grid--products{% endif %}"
       style="--columns: {{ section.settings.columns }}; --columns-mobile: {{ section.settings.columns_mobile }};"
@@ -43,6 +45,7 @@
         {%- endfor -%}
       {%- endfor -%}
     </div>
+    {% if section.settings.layout == 'grid' %}</div>{% endif %}
   </carousel-nav>
 </section>
 

@@ -1,98 +1,98 @@
 {%- comment -%}
-  Tabbed collections — the "Browse by genre" grid, where each tab is a
-  collection. Every panel is rendered server-side so the grid works with
-  JavaScript disabled and there is no request when switching tabs.
+  Product grid with a tab per collection. All panels are part of the page, so the first one
+  works without JavaScript and switching needs no request.
 {%- endcomment -%}
 
 {%- liquid
   assign limit = section.settings.products_to_show
   assign uid = section.id | replace: '_', '-'
+  assign section_label = 'general.search.collections' | t
 -%}
 
 <section class="section color-{{ section.settings.color_scheme }} color-scheme">
   <div class="page-width">
-    <div class="section-header section-header--stacked">
-      <div class="section-header__text">
-        {%- if section.settings.eyebrow != blank -%}
-          <span class="eyebrow">{{ section.settings.eyebrow | escape }}</span>
-        {%- endif -%}
-        {%- if section.settings.heading != blank -%}
-          <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
-        {%- endif -%}
-        {%- if section.settings.description != blank -%}
-          <p>{{ section.settings.description }}</p>
-        {%- endif -%}
-      </div>
-    </div>
-
-    {%- if section.blocks.size > 0 -%}
-      <collection-tabs class="tabs">
-        <div class="tabs__nav" role="tablist" aria-label="{{ section.settings.heading | default: 'Collections' | escape }}">
-          {%- for block in section.blocks -%}
-            {%- liquid
-              assign block_collection = block.settings.collection
-              assign label = block.settings.label
-              if label == blank
-                assign label = block_collection.title
-              endif
-              if label == blank
-                assign label = 'Collection'
-              endif
-            -%}
-            <button
-              class="tabs__tab"
-              role="tab"
-              type="button"
-              id="tab-{{ uid }}-{{ forloop.index }}"
-              aria-controls="panel-{{ uid }}-{{ forloop.index }}"
-              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
-              tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
-              {{ block.shopify_attributes }}
-            >
-              {{ label | escape }}
-            </button>
-          {%- endfor -%}
+    <collection-tabs class="tabs">
+      <div class="section-header tabs__header">
+        <div class="section-header__text">
+          {%- if section.settings.eyebrow != blank -%}
+            <span class="eyebrow">{{ section.settings.eyebrow | escape }}</span>
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
+          {%- endif -%}
+          {%- if section.settings.description != blank -%}
+            <div class="rte">{{ section.settings.description }}</div>
+          {%- endif -%}
         </div>
 
-        {%- for block in section.blocks -%}
-          {%- assign block_collection = block.settings.collection -%}
-          <div
-            class="tabs__panel"
-            role="tabpanel"
-            id="panel-{{ uid }}-{{ forloop.index }}"
-            aria-labelledby="tab-{{ uid }}-{{ forloop.index }}"
-            {% unless forloop.first %}hidden{% endunless %}
-          >
-            <div class="grid grid--products" style="--columns: {{ section.settings.columns }}; --columns-mobile: {{ section.settings.columns_mobile }};">
-              {%- for product in block_collection.products limit: limit -%}
-                <div data-animate>
-                  {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw' %}
-                </div>
-              {%- else -%}
-                {%- for i in (1..limit) -%}
-                  <div>{% render 'product-card' %}</div>
-                {%- endfor -%}
-              {%- endfor -%}
-            </div>
-
-            {%- if section.settings.show_view_all and block_collection != blank -%}
-              <div class="tabs__footer">
-                <a href="{{ block_collection.url }}" class="button button--outline button--small">
-                  {{ section.settings.view_all_label | default: 'View all' }}
-                </a>
-              </div>
-            {%- endif -%}
+        {%- if section.blocks.size > 0 -%}
+          <div class="tabs__nav" role="tablist" aria-label="{{ section.settings.heading | default: section_label | escape }}">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign block_collection = block.settings.collection
+                assign label = block.settings.label
+                if label == blank
+                  assign label = block_collection.title
+                endif
+                if label == blank
+                  assign label = 'onboarding.collection_title' | t
+                endif
+              -%}
+              <button
+                class="tabs__tab"
+                role="tab"
+                type="button"
+                id="tab-{{ uid }}-{{ forloop.index }}"
+                aria-controls="panel-{{ uid }}-{{ forloop.index }}"
+                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+                {{ block.shopify_attributes }}
+              >
+                {{ label | escape }}
+              </button>
+            {%- endfor -%}
           </div>
-        {%- endfor -%}
-      </collection-tabs>
-    {%- endif -%}
+        {%- endif -%}
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- assign block_collection = block.settings.collection -%}
+        <div
+          class="tabs__panel"
+          role="tabpanel"
+          id="panel-{{ uid }}-{{ forloop.index }}"
+          aria-labelledby="tab-{{ uid }}-{{ forloop.index }}"
+          {% unless forloop.first %}hidden{% endunless %}
+        >
+          <div class="grid grid--products" style="--columns: {{ section.settings.columns }}; --columns-mobile: {{ section.settings.columns_mobile }};">
+            {%- for product in block_collection.products limit: limit -%}
+              <div>
+                {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw' %}
+              </div>
+            {%- else -%}
+              {%- for i in (1..limit) -%}
+                <div>{% render 'product-card' %}</div>
+              {%- endfor -%}
+            {%- endfor -%}
+          </div>
+
+          {%- if section.settings.show_view_all and block_collection != blank -%}
+            <div class="tabs__footer">
+              <a href="{{ block_collection.url }}" class="button button--outline button--small">
+                {{ section.settings.view_all_label | escape }}
+              </a>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </collection-tabs>
   </div>
 </section>
 
 {% schema %}
 {
   "name": "t:sections.tabbed_collections.name",
-  "tag": "section",
+  "tag": "div",
   "max_blocks": 8,
   "settings": [
     {

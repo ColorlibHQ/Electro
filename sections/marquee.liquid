@@ -1,7 +1,7 @@
 {%- if section.blocks.size > 0 -%}
   <section
     class="marquee color-{{ section.settings.color_scheme }} color-scheme"
-    aria-label="{{ section.settings.heading | default: 'Highlights' | escape }}"
+    aria-label="{{ 'sections.marquee.label' | t }}"
     style="padding-block: {{ section.settings.padding }}px;"
   >
     <div class="marquee__track" style="--duration: {{ section.settings.speed }}s;">

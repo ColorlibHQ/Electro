@@ -1,11 +1,18 @@
 {%- comment -%}
-  Usage: {% render 'search-form', id: 'DrawerSearch', autofocus: true %}
+  Usage: {% render 'search-form', id: 'HeaderSearch', categories: true %}
 {%- endcomment -%}
-<predictive-search
-  class="search-form"
-  data-enabled="{{ settings.predictive_search_enabled }}"
->
+<predictive-search class="search-form" data-enabled="{{ settings.predictive_search_enabled }}">
   <form action="{{ routes.search_url }}" method="get" role="search">
+    {%- if categories and shop.types.size > 1 -%}
+      <select class="search-form__category" name="filter.p.product_type" aria-label="{{ 'general.search.category' | t }}">
+        <option value="">{{ 'general.search.all_categories' | t }}</option>
+        {%- for type in shop.types -%}
+          {%- if type != blank -%}
+            <option value="{{ type | escape }}">{{ type | escape }}</option>
+          {%- endif -%}
+        {%- endfor -%}
+      </select>
+    {%- endif -%}
     <label class="visually-hidden" for="{{ id }}-input">{{ 'general.search.search' | t }}</label>
     <input
       id="{{ id }}-input"
@@ -16,13 +23,12 @@
       autocomplete="off"
       autocorrect="off"
       spellcheck="false"
-      {% if autofocus %}autofocus{% endif %}
       {% if settings.predictive_search_enabled %}
         aria-controls="{{ id }}-results"
       {% endif %}
     >
     <input type="hidden" name="options[prefix]" value="last">
-    <button type="submit" class="icon-button search-form__submit" aria-label="{{ 'general.search.submit' | t }}">
+    <button type="submit" class="search-form__submit" aria-label="{{ 'general.search.submit' | t }}">
       {% render 'icon', name: 'search' %}
     </button>
   </form>

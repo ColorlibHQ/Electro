@@ -28,6 +28,13 @@
           },
           {
             "type": "color",
+            "id": "panel",
+            "label": "t:settings_schema.colors.settings.color_schemes.definition.panel.label",
+            "info": "t:settings_schema.colors.settings.color_schemes.definition.panel.info",
+            "default": "#ffffff"
+          },
+          {
+            "type": "color",
             "id": "text",
             "label": "t:settings_schema.colors.settings.color_schemes.definition.text.label",
             "default": "#141414"
@@ -36,7 +43,6 @@
             "type": "color",
             "id": "heading",
             "label": "t:settings_schema.colors.settings.color_schemes.definition.heading.label",
-            "info": "t:settings_schema.colors.settings.color_schemes.definition.heading.info",
             "default": "#141414"
           },
           {
@@ -100,7 +106,7 @@
         "type": "font_picker",
         "id": "heading_font",
         "label": "t:settings_schema.typography.settings.heading_font.label",
-        "default": "instrument_sans_n5"
+        "default": "barlow_n6"
       },
       {
         "type": "select",
@@ -126,7 +132,7 @@
         "step": 1,
         "unit": "%",
         "label": "t:settings_schema.typography.settings.heading_tracking.label",
-        "default": -3
+        "default": -1
       },
       {
         "type": "range",
@@ -146,7 +152,7 @@
         "type": "font_picker",
         "id": "body_font",
         "label": "t:settings_schema.typography.settings.body_font.label",
-        "default": "instrument_sans_n4"
+        "default": "barlow_n4"
       },
       {
         "type": "range",
@@ -157,6 +163,17 @@
         "unit": "%",
         "label": "t:settings_schema.typography.settings.body_scale.label",
         "default": 100
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.typography.settings.header__3.content"
+      },
+      {
+        "type": "font_picker",
+        "id": "figure_font",
+        "label": "t:settings_schema.typography.settings.figure_font.label",
+        "info": "t:settings_schema.typography.settings.figure_font.info",
+        "default": "barlow_condensed_n5"
       }
     ]
   },
@@ -171,7 +188,7 @@
         "step": 40,
         "unit": "px",
         "label": "t:settings_schema.layout.settings.page_width.label",
-        "default": 1600
+        "default": 1440
       },
       {
         "type": "range",
@@ -193,20 +210,20 @@
         "id": "radius_base",
         "min": 0,
         "max": 24,
-        "step": 2,
+        "step": 1,
         "unit": "px",
         "label": "t:settings_schema.layout.settings.radius_base.label",
-        "default": 0
+        "default": 3
       },
       {
         "type": "range",
         "id": "radius_media",
         "min": 0,
         "max": 32,
-        "step": 2,
+        "step": 1,
         "unit": "px",
         "label": "t:settings_schema.layout.settings.radius_media.label",
-        "default": 0
+        "default": 3
       }
     ]
   },
@@ -215,19 +232,19 @@
     "settings": [
       {
         "type": "select",
-        "id": "card_layout",
-        "label": "t:settings_schema.product_cards.settings.card_layout.label",
+        "id": "card_grid",
+        "label": "t:settings_schema.product_cards.settings.card_grid.label",
         "options": [
           {
-            "value": "flush",
-            "label": "t:settings_schema.product_cards.settings.card_layout.options__1.label"
+            "value": "joined",
+            "label": "t:settings_schema.product_cards.settings.card_grid.options__1.label"
           },
           {
-            "value": "spaced",
-            "label": "t:settings_schema.product_cards.settings.card_layout.options__2.label"
+            "value": "apart",
+            "label": "t:settings_schema.product_cards.settings.card_grid.options__2.label"
           }
         ],
-        "default": "flush"
+        "default": "joined"
       },
       {
         "type": "select",
@@ -247,11 +264,11 @@
             "label": "t:settings_schema.product_cards.settings.card_image_ratio.options__3.label"
           },
           {
-            "value": "tall",
+            "value": "landscape",
             "label": "t:settings_schema.product_cards.settings.card_image_ratio.options__4.label"
           }
         ],
-        "default": "portrait"
+        "default": "square"
       },
       {
         "type": "checkbox",
@@ -263,14 +280,27 @@
         "type": "checkbox",
         "id": "card_show_vendor",
         "label": "t:settings_schema.product_cards.settings.card_show_vendor.label",
-        "default": false
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_specs",
+        "label": "t:settings_schema.product_cards.settings.card_show_specs.label",
+        "info": "t:settings_schema.product_cards.settings.card_show_specs.info",
+        "default": true
       },
       {
         "type": "checkbox",
         "id": "card_show_rating",
         "label": "t:settings_schema.product_cards.settings.card_show_rating.label",
-        "default": false,
+        "default": true,
         "info": "t:settings_schema.product_cards.settings.card_show_rating.info"
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_stock",
+        "label": "t:settings_schema.product_cards.settings.card_show_stock.label",
+        "default": true
       },
       {
         "type": "checkbox",

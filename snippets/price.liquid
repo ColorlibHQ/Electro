@@ -17,10 +17,10 @@
 -%}
 <div class="price {{ class }}{% if on_sale %} price--on-sale{% endif %}">
   {%- if product.price_varies and use_variant != true -%}
-    <span class="visually-hidden">{{ 'products.product.price_from' | t }}</span>
-    <span>{{ 'products.product.price_from' | t }} {{ product.price_min | money }}</span>
+    <span class="price__from">{{ 'products.product.price_from' | t }}</span>
+    <span class="price__amount">{{ product.price_min | money }}</span>
   {%- else -%}
-    <span class="{% if on_sale %}price__sale{% endif %}">{{ price | money }}</span>
+    <span class="price__amount{% if on_sale %} price__sale{% endif %}">{{ price | money }}</span>
     {%- if on_sale -%}
       <s class="price__compare">{{ compare_at | money }}</s>
     {%- endif -%}

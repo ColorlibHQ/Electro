@@ -5,11 +5,8 @@
       "close": "Close",
       "next_slide": "Next",
       "previous_slide": "Previous",
-      "slide_of": "Slide {{ current }} of {{ total }}",
       "new_window": "Opens in a new window.",
       "play_video": "Play video",
-      "pause_slideshow": "Pause slideshow",
-      "play_slideshow": "Play slideshow",
       "unit_price_separator": "per",
       "results": "Results"
     },
@@ -33,16 +30,14 @@
       "placeholder": "Search products, collections and articles",
       "submit": "Search",
       "no_results": "No results found for \"{{ terms }}\". Check the spelling or use a different word.",
-      "results_count": {
-        "one": "{{ count }} result",
-        "other": "{{ count }} results"
-      },
       "suggestions": "Suggestions",
       "products": "Products",
       "collections": "Collections",
       "pages": "Pages",
       "articles": "Articles",
-      "view_all": "View all results for \"{{ terms }}\""
+      "view_all": "View all results for \"{{ terms }}\"",
+      "category": "Department",
+      "all_categories": "All departments"
     },
     "continue_shopping": "Continue shopping",
     "newsletter_form": {
@@ -94,6 +89,11 @@
     "breadcrumb": {
       "label": "Breadcrumb",
       "home": "Home"
+    },
+    "view": {
+      "label": "View",
+      "grid": "Show as a grid",
+      "list": "Show as a list"
     }
   },
   "newsletter": {
@@ -121,7 +121,8 @@
       "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
       "quick_add_options": "Choose options for {{ title }}",
       "quick_add_variant": "Add {{ title }} to cart, {{ variant }}",
-      "spec_table_caption": "Full specification for {{ title }}"
+      "spec_table_caption": "Full specification for {{ title }}",
+      "show_media": "Show picture {{ number }}"
     },
     "recipient": {
       "toggle": "Send this as a gift",
@@ -143,7 +144,9 @@
   },
   "templates": {
     "search": {
-      "heading": "Search"
+      "heading": "Search",
+      "results_for": "Results for “{{ terms }}”",
+      "how": "Search by product, brand or model"
     },
     "contact": {
       "form": {
@@ -215,6 +218,9 @@
     },
     "list_collections": {
       "title": "Collections"
+    },
+    "marquee": {
+      "label": "Highlights"
     }
   },
   "gift_cards": {

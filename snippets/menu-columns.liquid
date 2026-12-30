@@ -1,0 +1,18 @@
+{%- comment -%}
+  A menu shown in columns: first level as headings, second level below them.
+  Usage: {% render 'menu-columns', links: menu.links %}
+{%- endcomment -%}
+<ul class="menu-columns" role="list">
+  {%- for link in links -%}
+    <li>
+      <a href="{{ link.url }}" class="menu-columns__heading">{{ link.title | escape }}</a>
+      {%- if link.links.size > 0 -%}
+        <ul role="list">
+          {%- for child in link.links -%}
+            <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </li>
+  {%- endfor -%}
+</ul>

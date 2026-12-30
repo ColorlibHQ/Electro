@@ -1,4 +1,4 @@
-{%- if product.metafields.reviews.rating.value != blank -%}
+{%- if product.metafields.reviews.rating.value != blank and product.metafields.reviews.rating_count.value > 0 -%}
   {%- liquid
     assign rating = product.metafields.reviews.rating.value
     assign rating_count = product.metafields.reviews.rating_count.value
@@ -12,7 +12,7 @@
       style="--percent: {{ percent }}%;"
     >★★★★★</span>
     {%- if rating_count > 0 -%}
-      <span class="rating__count">({{ rating_count }})</span>
+      <span class="rating__count">{{ rating.rating }} ({{ rating_count }})</span>
     {%- endif -%}
   </div>
 {%- endif -%}

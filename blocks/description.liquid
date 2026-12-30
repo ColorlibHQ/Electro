@@ -1,13 +1,26 @@
+{%- comment -%} With a heading the description becomes a panel of its own, for use in the Product details section. {%- endcomment -%}
 {%- if product.description != blank -%}
-  <div class="product__description rte" {{ block.shopify_attributes }}>
-    {{ product.description }}
-  </div>
+  {%- if block.settings.heading != blank -%}
+    <div class="detail" {{ block.shopify_attributes }}>
+      <h2 class="detail__title">{{ block.settings.heading | escape }}</h2>
+      <div class="detail__body rte">{{ product.description }}</div>
+    </div>
+  {%- else -%}
+    <div class="product__description rte" {{ block.shopify_attributes }}>{{ product.description }}</div>
+  {%- endif -%}
 {%- endif -%}
 
 {% schema %}
 {
   "name": "t:blocks.description.name",
-  "settings": [],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blocks.description.settings.heading.label",
+      "info": "t:blocks.description.settings.heading.info"
+    }
+  ],
   "presets": [
     {
       "name": "t:blocks.description.presets.preset__1.name"

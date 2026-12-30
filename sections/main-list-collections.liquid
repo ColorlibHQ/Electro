@@ -1,10 +1,12 @@
 <section class="section section--listing color-{{ section.settings.color_scheme }} color-scheme">
   <header class="listing-header page-width">
-    <h1>{{ 'sections.list_collections.title' | t }}</h1>
+    {%- assign title = 'sections.list_collections.title' | t -%}
+    {% render 'breadcrumbs', title: title %}
+    <h1>{{ title }}</h1>
   </header>
 
   <div class="page-width">
-    <div class="grid grid--columns" style="--columns: 3; --columns-mobile: 2;">
+    <div class="grid grid--columns" style="--columns: 4; --columns-mobile: 2;">
       {%- for collection in collections -%}
         <a href="{{ collection.url }}" class="collection-card collection-card--below" data-animate>
           <span class="media media--{{ section.settings.image_ratio }}">
@@ -12,10 +14,10 @@
               {{
                 collection.featured_image
                 | image_url: width: 1200
-                | image_tag: loading: 'lazy', widths: '200, 300, 450, 600, 900, 1200', sizes: '(min-width: 750px) 33vw, 50vw', alt: ''
+                | image_tag: loading: 'lazy', widths: '200, 300, 450, 600, 900, 1200', sizes: '(min-width: 990px) 25vw, 50vw', alt: ''
               }}
             {%- else -%}
-              {{ 'collection-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
             {%- endif -%}
           </span>
           <span class="collection-card__content">{{ collection.title | escape }}</span>
@@ -48,7 +50,7 @@
           "label": "t:sections.main-list-collections.settings.image_ratio.options__3.label"
         }
       ],
-      "default": "portrait"
+      "default": "landscape"
     },
     {
       "type": "color_scheme",

@@ -1,7 +1,9 @@
 {%- comment -%}
-  Filtering and sorting. A plain GET form without JavaScript; <facet-filters> in
-  assets/theme.js updates the parts marked data-facets-part in place.
-  Usage: {% render 'facets', results: collection, filtering: true, sorting: true %}
+  Filtering, sorting and the grid or list switch for a collection or for search results.
+  The filters are a column next to the products on wide screens. On small ones theme.js moves
+  the form into a drawer. Without JavaScript it is an ordinary form above the products.
+  <facet-filters> updates the parts marked data-facets-part in place.
+  Usage: {% render 'facets', results: collection, filtering: true, sorting: true, view: 'grid' %}
 {%- endcomment -%}
 {%- liquid
   assign sort_by = results.sort_by | default: results.default_sort_by
@@ -15,13 +17,23 @@
       endif
     endif
   endfor
-  assign clear_url = results.url | append: '?sort_by=' | append: sort_by
+  if results.terms
+    assign term = results.terms | url_encode
+    assign clear_url = routes.search_url | append: '?q=' | append: term | append: '&sort_by=' | append: sort_by
+  else
+    assign clear_url = results.url | append: '?sort_by=' | append: sort_by
+  endif
+  assign has_filters = false
+  if filtering and results.filters.size > 0
+    assign has_filters = true
+  endif
 -%}
 
-<facet-filters>
+<facet-filters data-view="{{ view }}">
   <p class="visually-hidden" role="status" data-facets-status></p>
-  <div class="facets page-width" data-facets-part="bar">
-    {%- if filtering and results.filters.size > 0 -%}
+
+  <div class="facets" data-facets-part="bar">
+    {%- if has_filters -%}
       <button type="button" class="facets__toggle" id="FacetToggle" data-drawer-open="FacetDrawer">
         {% render 'icon', name: 'filter' %}
         {{ 'general.filters.filter_by_label' | t }}
@@ -43,9 +55,18 @@
         </select>
       </div>
     {%- endif -%}
+
+    <div class="view-switch" role="group" aria-label="{{ 'general.view.label' | t }}">
+      <button type="button" class="icon-button" data-view-option="grid" aria-pressed="{% if view == 'list' %}false{% else %}true{% endif %}" aria-label="{{ 'general.view.grid' | t }}">
+        {% render 'icon', name: 'view-grid' %}
+      </button>
+      <button type="button" class="icon-button" data-view-option="list" aria-pressed="{% if view == 'list' %}true{% else %}false{% endif %}" aria-label="{{ 'general.view.list' | t }}">
+        {% render 'icon', name: 'view-list' %}
+      </button>
+    </div>
   </div>
 
-  <div class="facets__active page-width" data-facets-part="active">
+  <div class="facets__active" data-facets-part="active">
     {%- if active_count > 0 -%}
       {%- for filter in results.filters -%}
         {%- if filter.type == 'price_range' -%}
@@ -70,8 +91,13 @@
     {%- endif -%}
   </div>
 
-  <dialog class="drawer drawer--left color-scheme" id="FacetDrawer" aria-labelledby="FacetDrawerTitle">
-    <form class="drawer__inner" id="FacetForm" action="{{ results.url }}">
+  {%- if has_filters -%}
+    <div class="facets__panel" data-facets-home>
+    <form class="drawer__inner facets__form" id="FacetForm" action="{{ results.url | default: routes.search_url }}">
+      {%- if results.terms -%}
+        <input type="hidden" name="q" value="{{ results.terms | escape }}">
+        <input type="hidden" name="options[prefix]" value="last">
+      {%- endif -%}
       <header class="drawer__header">
         <h2 class="drawer__title" id="FacetDrawerTitle">{{ 'general.filters.filter_by_label' | t }}</h2>
         <button type="button" class="icon-button" data-drawer-close aria-label="{{ 'general.accessibility.close' | t }}">
@@ -81,13 +107,13 @@
 
       <div class="drawer__body" data-facets-part="filters">
         {%- for filter in results.filters -%}
-          <details data-facet="{{ filter.param_name }}" class="accordion" {% if filter.active_values.size > 0 or forloop.first %}open{% endif %}>
+          <details data-facet="{{ filter.param_name }}" class="accordion" {% if filter.active_values.size > 0 or forloop.index <= 4 %}open{% endif %}>
             <summary>
               <span>
                 {{ filter.label | escape }}
                 {%- if filter.active_values.size > 0 %} <span class="facets__active-count">{{ filter.active_values.size }}</span>{% endif -%}
               </span>
-              {% render 'icon', name: 'plus' %}
+              {% render 'icon', name: 'chevron-down' %}
             </summary>
 
             {%- if filter.type == 'price_range' -%}
@@ -152,5 +178,11 @@
         </button>
       </footer>
     </form>
-  </dialog>
+    </div>
+    <dialog class="drawer drawer--left color-scheme" id="FacetDrawer" aria-labelledby="FacetDrawerTitle"></dialog>
+  {%- else -%}
+    <form id="FacetForm" action="{{ results.url | default: routes.search_url }}">
+      {%- if results.terms -%}<input type="hidden" name="q" value="{{ results.terms | escape }}">{%- endif -%}
+    </form>
+  {%- endif -%}
 </facet-filters>

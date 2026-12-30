@@ -1,6 +1,7 @@
 <article class="section color-{{ section.settings.color_scheme }} color-scheme">
   <div class="page-width page-width--reading">
     <header class="article__header">
+      {% render 'breadcrumbs', parent_title: blog.title, parent_url: blog.url, title: article.title %}
       <p class="article-card__meta">
         {{ article.published_at | date: format: 'date' }}
         {%- if section.settings.show_author %} &middot; {{ 'sections.blog.by_author' | t: author: article.author }}{% endif -%}

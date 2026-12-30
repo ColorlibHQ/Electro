@@ -26,7 +26,7 @@
             {%- if image != blank -%}
               {{ image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '300, 500, 750, 1000, 1200', sizes: '(min-width: 750px) 33vw, 50vw', alt: '' }}
             {%- else -%}
-              {{ 'collection-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
             {%- endif -%}
           </span>
           <span class="collection-card__content">{{ title | escape }}</span>

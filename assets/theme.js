@@ -244,13 +244,19 @@ class ProductForm extends HTMLElement {
     this.addEventListener('click', this.onClick);
   }
 
-  // The plus button on a product card shows the sizes.
+  // On a card with several variants the button opens them.
   onClick = (event) => {
     const toggle = event.target.closest('[data-quick-add-toggle]');
     if (!toggle) return;
-    const open = this.classList.toggle('is-open');
-    toggle.setAttribute('aria-expanded', String(open));
+    this.toggleChoices(!this.classList.contains('is-open'));
   };
+
+  toggleChoices(open) {
+    const toggle = this.querySelector('[data-quick-add-toggle]');
+    if (!toggle) return;
+    this.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  }
 
   onSubmit = async (event) => {
     if (theme.cartType !== 'drawer') return;
@@ -313,6 +319,18 @@ class ProductForm extends HTMLElement {
   }
 }
 define('product-form', ProductForm);
+
+const closeChoices = (except) =>
+  document.querySelectorAll('product-form.is-open').forEach((form) => form !== except && form.toggleChoices(false));
+
+document.addEventListener('click', (event) => closeChoices(event.target.closest('product-form')));
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  const open = document.querySelector('product-form.is-open');
+  if (!open) return;
+  open.toggleChoices(false);
+  open.querySelector('[data-quick-add-toggle]').focus();
+});
 
 /* Product page ---------------------------------------------------------- */
 
@@ -445,46 +463,51 @@ class ProductInfo extends HTMLElement {
 }
 define('product-info', ProductInfo);
 
+// One picture at a time in a strip that scrolls sideways, with small pictures to jump around.
+// The small pictures are ordinary links, so they also work without JavaScript.
 class ProductGallery extends HTMLElement {
   connectedCallback() {
     this.scroller = this.querySelector('.product__media-scroller');
     if (!this.scroller) return;
     this.counter = this.querySelector('[data-gallery-current]');
+    this.thumbs = Array.from(this.querySelectorAll('[data-media-target]'));
+
+    this.addEventListener('click', (event) => {
+      const thumb = event.target.closest('[data-media-target]');
+      if (!thumb) return;
+      event.preventDefault();
+      this.show(thumb.dataset.mediaTarget);
+    });
 
     this.observer = new IntersectionObserver(
       (entries) => {
         const visible = entries.find((entry) => entry.isIntersecting);
-        if (visible && this.counter) {
-          this.counter.textContent = Array.from(this.scroller.children).indexOf(visible.target) + 1;
-        }
+        if (visible) this.mark(visible.target);
       },
       { root: this.scroller, threshold: 0.6 }
     );
     Array.from(this.scroller.children).forEach((slide) => this.observer.observe(slide));
 
-    // A strip that scrolls has to be reachable with the keyboard; the desktop grid must not be a tab stop.
-    this.resizer = new ResizeObserver(() => {
-      if (this.scroller.scrollWidth > this.scroller.clientWidth + 1) this.scroller.tabIndex = 0;
-      else this.scroller.removeAttribute('tabindex');
-    });
-    this.resizer.observe(this.scroller);
+    // A strip that scrolls has to be reachable with the keyboard.
+    if (this.scroller.children.length > 1) this.scroller.tabIndex = 0;
   }
 
   disconnectedCallback() {
     this.observer?.disconnect();
-    this.resizer?.disconnect();
+  }
+
+  mark(slide) {
+    if (this.counter) this.counter.textContent = Array.from(this.scroller.children).indexOf(slide) + 1;
+    this.thumbs.forEach((thumb) => {
+      if (thumb.dataset.mediaTarget === slide.dataset.mediaId) thumb.setAttribute('aria-current', 'true');
+      else thumb.removeAttribute('aria-current');
+    });
   }
 
   show(mediaId) {
     const slide = this.querySelector(`[data-media-id="${mediaId}"]`);
     if (!slide) return;
-    const swipes = this.scroller.scrollWidth > this.scroller.clientWidth + 1;
-    if (swipes) {
-      this.scroller.scrollTo({ left: slide.offsetLeft - this.scroller.offsetLeft, behavior: 'smooth' });
-      return;
-    }
-    // On wide screens all media is visible, so the chosen one moves to the front.
-    this.scroller.prepend(slide);
+    this.scroller.scrollTo({ left: slide.offsetLeft - this.scroller.offsetLeft, behavior: 'smooth' });
     if (this.getBoundingClientRect().top < 0) this.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }
@@ -583,6 +606,17 @@ class PredictiveSearch extends HTMLElement {
   connectedCallback() {
     this.input = this.querySelector('input[type="search"]');
     this.results = this.querySelector('.predictive-search');
+    const category = this.querySelector('select');
+    if (category) {
+      // Show the department that limits these results, and leave an empty one out of the address.
+      if (window.location.pathname === new URL(category.form.action).pathname) {
+        const chosen = new URLSearchParams(window.location.search).getAll(category.name);
+        if (chosen.length === 1) category.value = chosen[0];
+      }
+      category.form.addEventListener('formdata', (event) => {
+        if (!event.formData.get(category.name)) event.formData.delete(category.name);
+      });
+    }
     if (!this.input || !this.results || this.dataset.enabled !== 'true') return;
 
     this.input.addEventListener('input', this.onInput);
@@ -599,7 +633,7 @@ class PredictiveSearch extends HTMLElement {
   };
 
   // Up and down move through the suggestions; Escape closes them first and only then
-  // reaches the search drawer.
+  // leaves the field.
   onKeydown = (event) => {
     if (this.results.hidden) return;
     if (event.key === 'Escape') {
@@ -709,93 +743,6 @@ class CarouselNav extends HTMLElement {
 }
 define('carousel-nav', CarouselNav);
 
-class SlideShow extends HTMLElement {
-  connectedCallback() {
-    this.track = this.querySelector('.slideshow');
-    this.slides = Array.from(this.track?.children ?? []);
-    if (this.slides.length < 2) return;
-
-    this.counter = this.querySelector('[data-slide-current]');
-    this.playButton = this.querySelector('[data-slide-play]');
-    this.index = 0;
-    this.playing = this.dataset.autoplay === 'true' && !reducedMotion.matches;
-
-    this.addEventListener('click', this.onClick);
-    this.observer = new IntersectionObserver(this.onVisible, { root: this.track, threshold: 0.6 });
-    this.slides.forEach((slide) => this.observer.observe(slide));
-
-    // Opens the slide being edited in the theme editor, and holds it there.
-    this.addEventListener('shopify:block:select', (event) => {
-      this.held = true;
-      this.go(this.slides.indexOf(event.target), 'instant');
-    });
-    this.addEventListener('shopify:block:deselect', () => {
-      this.held = false;
-    });
-
-    this.timer = setInterval(() => {
-      const busy = this.held || document.hidden || this.matches(':hover, :focus-within');
-      if (this.playing && !busy) this.go(this.index + 1);
-    }, (Number(this.dataset.interval) || 6) * 1000);
-    this.syncPlay();
-  }
-
-  disconnectedCallback() {
-    clearInterval(this.timer);
-    this.observer?.disconnect();
-  }
-
-  onVisible = (entries) => {
-    entries.forEach((entry) => {
-      entry.target.toggleAttribute('inert', !entry.isIntersecting);
-      if (!entry.isIntersecting) return;
-      this.index = this.slides.indexOf(entry.target);
-      if (this.counter) this.counter.textContent = this.index + 1;
-    });
-  };
-
-  onClick = (event) => {
-    const direction = event.target.closest('[data-direction]');
-    if (direction) this.go(this.index + Number(direction.dataset.direction));
-    if (event.target.closest('[data-slide-play]')) {
-      this.playing = !this.playing;
-      this.syncPlay();
-    }
-  };
-
-  go(index, behavior = 'smooth') {
-    const slide = this.slides[(index + this.slides.length) % this.slides.length];
-    this.track.scrollTo({ left: slide.offsetLeft - this.track.offsetLeft, behavior });
-  }
-
-  syncPlay() {
-    if (!this.playButton) return;
-    this.playButton.classList.toggle('is-playing', this.playing);
-    this.playButton.setAttribute('aria-label', this.playing ? strings.pauseSlideshow : strings.playSlideshow);
-  }
-}
-define('slide-show', SlideShow);
-
-/* Category index -------------------------------------------------------- */
-
-// Pointing at a category name brings its picture forward.
-class CollectionIndex extends HTMLElement {
-  connectedCallback() {
-    this.addEventListener('pointerover', this.onPoint);
-    this.addEventListener('focusin', this.onPoint);
-    this.addEventListener('shopify:block:select', this.onPoint);
-  }
-
-  onPoint = (event) => {
-    const item = event.target.closest('[data-index]');
-    if (!item) return;
-    this.querySelectorAll('[data-index]').forEach((other) => {
-      other.classList.toggle('is-active', other.dataset.index === item.dataset.index);
-    });
-  };
-}
-define('collection-index', CollectionIndex);
-
 /* Video ----------------------------------------------------------------- */
 
 // The player, and anything YouTube or Vimeo load with it, waits for a click.
@@ -815,16 +762,42 @@ define('video-player', VideoPlayer);
 
 /* Filters --------------------------------------------------------------- */
 
-// Works as a plain form without JavaScript. With it, the results update in place and
-// the filter drawer stays open.
+// Works as a plain form without JavaScript. With it, the results update in place, the form
+// moves into a drawer on small screens, and the grid or list choice is remembered.
 class FacetFilters extends HTMLElement {
   connectedCallback() {
+    this.home = this.querySelector('[data-facets-home]');
+    this.drawer = this.querySelector('#FacetDrawer');
+    if (this.home && this.drawer) {
+      this.wide = window.matchMedia('(min-width: 990px)');
+      this.wide.addEventListener('change', this.place);
+      this.place();
+    }
+
+    let view = null;
+    try {
+      view = localStorage.getItem('product-view');
+    } catch {
+      // Private windows may refuse storage; the choice then lasts for this page.
+    }
+    this.setView(view || this.dataset.view);
+
     this.addEventListener('change', this.apply);
     this.addEventListener('submit', (event) => {
       event.preventDefault();
       this.apply();
     });
     this.addEventListener('click', (event) => {
+      const option = event.target.closest('[data-view-option]');
+      if (option) {
+        this.setView(option.dataset.viewOption);
+        try {
+          localStorage.setItem('product-view', this.dataset.view);
+        } catch {
+          // See above.
+        }
+        return;
+      }
       const link = event.target.closest('a[data-facet-link]');
       if (!link) return;
       event.preventDefault();
@@ -835,6 +808,25 @@ class FacetFilters extends HTMLElement {
 
   disconnectedCallback() {
     window.removeEventListener('popstate', this.onPopState);
+    this.wide?.removeEventListener('change', this.place);
+  }
+
+  place = () => {
+    const form = this.querySelector('#FacetForm');
+    if (this.wide.matches) {
+      if (this.drawer.open) this.drawer.close();
+      this.home.append(form);
+    } else {
+      this.drawer.append(form);
+    }
+  };
+
+  setView(view) {
+    this.dataset.view = view;
+    document.getElementById('ProductGrid')?.setAttribute('data-view', view);
+    this.querySelectorAll('[data-view-option]').forEach((option) => {
+      option.setAttribute('aria-pressed', String(option.dataset.viewOption === view));
+    });
   }
 
   onPopState = () => this.load(window.location.href, false);
@@ -867,6 +859,7 @@ class FacetFilters extends HTMLElement {
         if (fresh) part.innerHTML = fresh.innerHTML;
       });
 
+      this.setView(this.dataset.view);
       this.querySelectorAll('details').forEach((group) => {
         group.open = open.has(group.dataset.facet);
       });
@@ -936,15 +929,23 @@ if (header) {
     document.documentElement.style.setProperty('--header-height', `${header.offsetHeight}px`);
   setHeaderHeight();
   new ResizeObserver(setHeaderHeight).observe(header);
-
-  // See-through over the first section, solid as soon as the page moves under it.
-  if (header.classList.contains('header-wrapper--overlay')) {
-    const above = header.closest('.shopify-section')?.previousElementSibling;
-    const sync = () => header.classList.toggle('is-solid', window.scrollY > (above?.offsetHeight ?? 0) + 8);
-    sync();
-    window.addEventListener('scroll', sync, { passive: true });
-  }
 }
+
+// The departments panel closes like any other menu: outside click, Escape, or moving on with Tab.
+document.querySelectorAll('[data-menu-panel]').forEach((panel) => {
+  const toggle = panel.querySelector('summary');
+  document.addEventListener('click', (event) => {
+    if (!panel.contains(event.target)) panel.open = false;
+  });
+  panel.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !panel.contains(event.relatedTarget)) panel.open = false;
+  });
+  panel.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !panel.open) return;
+    panel.open = false;
+    toggle.focus();
+  });
+});
 
 /* Collection tabs ------------------------------------------------------- */
 
@@ -987,4 +988,4 @@ class CollectionTabs extends HTMLElement {
     this.dispatchEvent(new Event('tabs:change', { bubbles: true }));
   }
 }
-customElements.define('collection-tabs', CollectionTabs);
+define('collection-tabs', CollectionTabs);

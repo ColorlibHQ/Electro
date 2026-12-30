@@ -1,6 +1,7 @@
 {%- paginate blog.articles by section.settings.posts_per_page -%}
   <section class="section section--listing color-{{ section.settings.color_scheme }} color-scheme">
     <header class="listing-header page-width">
+      {% render 'breadcrumbs', title: blog.title %}
       <h1>{{ blog.title | escape }}</h1>
     </header>
 

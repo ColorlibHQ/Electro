@@ -9,7 +9,7 @@
     assign priority = 'high'
   endif
 -%}
-<div class="media media--{{ ratio }}" data-media-id="{{ media.id }}">
+<div class="media media--{{ ratio }}" id="Media-{{ media.id }}" data-media-id="{{ media.id }}">
   {%- case media.media_type -%}
     {%- when 'image' -%}
       {{
@@ -19,7 +19,7 @@
           loading: loading,
           fetchpriority: priority,
           widths: '350, 550, 750, 1100, 1500, 1946',
-          sizes: '(min-width: 990px) 45vw, 100vw',
+          sizes: '(min-width: 990px) 50vw, 100vw',
           alt: media.alt
       }}
     {%- when 'video' -%}

@@ -10,12 +10,14 @@
         <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
       </div>
 
-      <div class="grid grid--products" style="--columns: {{ section.settings.columns }}; --columns-mobile: 2;">
+      <div class="page-width">
+        <div class="grid grid--products" style="--columns: {{ section.settings.columns }}; --columns-mobile: 2;">
         {%- for recommendation in recommendations.products -%}
           <div data-animate>
             {% render 'product-card', product: recommendation, sizes: '(min-width: 990px) 25vw, 50vw' %}
           </div>
         {%- endfor -%}
+        </div>
       </div>
     </section>
   {%- endif -%}

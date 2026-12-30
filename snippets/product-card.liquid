@@ -7,25 +7,27 @@
       assign ratio_class = 'media--square'
     when 'portrait'
       assign ratio_class = 'media--portrait'
-    when 'tall'
-      assign ratio_class = 'media--tall'
+    when 'landscape'
+      assign ratio_class = 'media--landscape'
     else
       assign ratio_class = 'media--adapt'
   endcase
 
-  assign image_sizes = sizes | default: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw'
+  assign image_sizes = sizes | default: '(min-width: 990px) 22vw, (min-width: 750px) 33vw, 50vw'
 -%}
 
 {%- if product == blank -%}
   <div class="card">
     <div class="card__media">
       <div class="media {{ ratio_class }}">
-        {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
       </div>
     </div>
     <div class="card__info">
       <p class="card__title">{{ 'onboarding.product_title' | t }}</p>
-      <div class="price"><span>{{ 1999 | money }}</span></div>
+    </div>
+    <div class="card__buy">
+      <div class="price"><span class="price__amount">{{ 1999 | money }}</span></div>
     </div>
   </div>
 {%- else -%}
@@ -79,7 +81,7 @@
             }}
           {%- endif -%}
         {%- else -%}
-          {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
         {%- endif -%}
       </a>
 
@@ -90,53 +92,6 @@
           <span class="badge badge--sale">{{ 'products.product.sale_badge' | t }}</span>
         {%- endif -%}
       </div>
-
-      {%- if quick_add == 'link' -%}
-        <a href="{{ product.url }}" class="quick-add__toggle" tabindex="-1" aria-hidden="true">
-          {% render 'icon', name: 'plus' %}
-        </a>
-      {%- elsif quick_add != 'none' -%}
-        <product-form class="quick-add">
-          {%- form 'product', product, id: null, class: 'quick-add__form' -%}
-            {%- if quick_add == 'direct' -%}
-              <button
-                type="submit"
-                name="id"
-                value="{{ product.selected_or_first_available_variant.id }}"
-                class="quick-add__toggle"
-                aria-label="{{ 'products.product.quick_add_for' | t: title: product.title | escape }}"
-              >
-                {% render 'icon', name: 'plus' %}
-              </button>
-            {%- else -%}
-              <button
-                type="button"
-                class="quick-add__toggle"
-                data-quick-add-toggle
-                aria-expanded="false"
-                aria-label="{{ 'products.product.quick_add_options' | t: title: product.title | escape }}"
-              >
-                {% render 'icon', name: 'plus' %}
-              </button>
-              <div class="quick-add__choices">
-                {%- for variant in product.variants -%}
-                  {%- assign choice = variant.options[choice_index] -%}
-                  <button
-                    type="submit"
-                    name="id"
-                    value="{{ variant.id }}"
-                    aria-label="{{ 'products.product.quick_add_variant' | t: title: product.title, variant: choice | escape }}"
-                    {% unless variant.available %}disabled{% endunless %}
-                  >
-                    {{- choice | escape -}}
-                  </button>
-                {%- endfor -%}
-              </div>
-            {%- endif -%}
-          {%- endform -%}
-          <p class="quick-add__error" data-form-error role="alert" hidden></p>
-        </product-form>
-      {%- endif -%}
     </div>
 
     <div class="card__info">
@@ -148,7 +103,13 @@
         <a href="{{ product.url }}">{{ product.title | escape }}</a>
       </h3>
 
-      {% render 'price', product: product %}
+      {%- if settings.card_show_specs and product.metafields.specs.highlights.value != blank -%}
+        <ul class="card__specs" role="list">
+          {%- for spec in product.metafields.specs.highlights.value limit: 6 -%}
+            <li>{{ spec | escape }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
 
       {%- if settings.card_show_rating -%}
         {% render 'rating', product: product %}
@@ -172,6 +133,66 @@
             {%- break -%}
           {%- endif -%}
         {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    <div class="card__buy">
+      <div>
+        {%- if settings.card_show_stock -%}
+          {%- if product.available -%}
+            <p class="inventory">{{ 'products.product.inventory_in_stock' | t }}</p>
+          {%- else -%}
+            <p class="inventory inventory--out">{{ 'products.product.inventory_out_of_stock' | t }}</p>
+          {%- endif -%}
+        {%- endif -%}
+        {% render 'price', product: product %}
+      </div>
+
+      {%- if quick_add == 'link' -%}
+        <a href="{{ product.url }}" class="quick-add__toggle" tabindex="-1" aria-hidden="true">
+          {% render 'icon', name: 'cart-add' %}
+        </a>
+      {%- elsif quick_add != 'none' -%}
+        <product-form class="quick-add">
+          {%- form 'product', product, id: null, class: 'quick-add__form' -%}
+            {%- if quick_add == 'direct' -%}
+              <button
+                type="submit"
+                name="id"
+                value="{{ product.selected_or_first_available_variant.id }}"
+                class="quick-add__toggle"
+                aria-label="{{ 'products.product.quick_add_for' | t: title: product.title | escape }}"
+              >
+                {% render 'icon', name: 'cart-add' %}
+              </button>
+            {%- else -%}
+              <button
+                type="button"
+                class="quick-add__toggle"
+                data-quick-add-toggle
+                aria-expanded="false"
+                aria-label="{{ 'products.product.quick_add_options' | t: title: product.title | escape }}"
+              >
+                {% render 'icon', name: 'cart-add' %}
+              </button>
+              <div class="quick-add__choices">
+                {%- for variant in product.variants -%}
+                  {%- assign choice = variant.options[choice_index] -%}
+                  <button
+                    type="submit"
+                    name="id"
+                    value="{{ variant.id }}"
+                    aria-label="{{ 'products.product.quick_add_variant' | t: title: product.title, variant: choice | escape }}"
+                    {% unless variant.available %}disabled{% endunless %}
+                  >
+                    {{- choice | escape -}}
+                  </button>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          {%- endform -%}
+          <p class="quick-add__error" data-form-error role="alert" hidden></p>
+        </product-form>
       {%- endif -%}
     </div>
   </div>

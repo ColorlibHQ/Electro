@@ -3,17 +3,27 @@
 <section class="section section--product color-{{ section.settings.color_scheme }} color-scheme">
   <s-view-event view-event-trigger="connect" view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}"></s-view-event>
 
+  {%- if section.settings.show_breadcrumbs -%}
+    <div class="page-width">
+      {%- if collection != blank -%}
+        {% render 'breadcrumbs', parent_title: collection.title, parent_url: collection.url, title: product.title %}
+      {%- else -%}
+        {% render 'breadcrumbs', title: product.title %}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
   <div class="product page-width">
     <div class="product__media">
       {%- if media_count > 0 -%}
-        <product-gallery>
+        {%- assign featured_media = product.selected_or_first_available_variant.featured_media | default: product.featured_media -%}
+        <product-gallery class="gallery{% if media_count > 1 %} gallery--thumbs{% endif %}">
           <div
-            class="product__media-scroller product__media-scroller--{{ section.settings.media_layout }}"
+            class="product__media-scroller"
             id="ProductMedia-{{ section.id }}"
             aria-label="{{ 'products.product.media_gallery' | t }}"
             role="group"
           >
-            {%- assign featured_media = product.selected_or_first_available_variant.featured_media | default: product.featured_media -%}
             {%- if featured_media -%}
               {% render 'product-media', media: featured_media, ratio: section.settings.media_ratio, first: true, title: product.title %}
             {%- endif -%}
@@ -28,11 +38,24 @@
             <p class="product__media-count" aria-hidden="true">
               <span data-gallery-current>1</span> / {{ media_count }}
             </p>
+
+            <ul class="gallery__thumbs" role="list">
+              {%- if featured_media -%}
+                {% render 'product-thumb', media: featured_media, number: 1, current: true %}
+              {%- endif -%}
+              {%- assign number = 1 -%}
+              {%- for media in product.media -%}
+                {%- unless media.id == featured_media.id -%}
+                  {%- assign number = number | plus: 1 -%}
+                  {% render 'product-thumb', media: media, number: number, current: false %}
+                {%- endunless -%}
+              {%- endfor -%}
+            </ul>
           {%- endif -%}
         </product-gallery>
       {%- else -%}
-        <div class="media media--portrait">
-          {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        <div class="media media--square">
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
         </div>
       {%- endif -%}
     </div>
@@ -67,20 +90,10 @@
   ],
   "settings": [
     {
-      "type": "select",
-      "id": "media_layout",
-      "label": "t:sections.main-product.settings.media_layout.label",
-      "options": [
-        {
-          "value": "stacked",
-          "label": "t:sections.main-product.settings.media_layout.options__1.label"
-        },
-        {
-          "value": "grid",
-          "label": "t:sections.main-product.settings.media_layout.options__2.label"
-        }
-      ],
-      "default": "grid"
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "t:sections.main-product.settings.show_breadcrumbs.label",
+      "default": true
     },
     {
       "type": "select",
@@ -104,7 +117,7 @@
           "label": "t:sections.main-product.settings.media_ratio.options__4.label"
         }
       ],
-      "default": "portrait"
+      "default": "square"
     },
     {
       "type": "checkbox",
@@ -130,13 +143,13 @@
           "type": "title"
         },
         {
+          "type": "key-figures"
+        },
+        {
           "type": "price"
         },
         {
           "type": "variant-picker"
-        },
-        {
-          "type": "size-guide"
         },
         {
           "type": "quantity"

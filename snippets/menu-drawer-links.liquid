@@ -1,0 +1,34 @@
+{%- comment -%}
+  One menu inside the phone menu. Usage: {% render 'menu-drawer-links', links: menu.links %}
+{%- endcomment -%}
+<ul class="menu-drawer__list" role="list">
+  {%- for link in links -%}
+    <li>
+      {%- if link.links.size > 0 -%}
+        <details>
+          <summary class="menu-drawer__link">
+            {{ link.title | escape }}
+            {% render 'icon', name: 'chevron-down' %}
+          </summary>
+          <ul class="menu-drawer__sublist" role="list">
+            <li><a href="{{ link.url }}">{{ 'sections.header.view_all' | t: title: link.title | escape }}</a></li>
+            {%- for child in link.links -%}
+              <li>
+                <a href="{{ child.url }}">{{ child.title | escape }}</a>
+                {%- if child.links.size > 0 -%}
+                  <ul class="menu-drawer__sublist" role="list">
+                    {%- for grandchild in child.links -%}
+                      <li><a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a></li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </details>
+      {%- else -%}
+        <a class="menu-drawer__link" href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+      {%- endif -%}
+    </li>
+  {%- endfor -%}
+</ul>

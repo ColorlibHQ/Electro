@@ -43,101 +43,6 @@
     "predictive-search": {
       "name": "Search suggestions"
     },
-    "slideshow": {
-      "name": "Slideshow",
-      "settings": {
-        "label": {
-          "label": "Description for screen readers"
-        },
-        "height": {
-          "label": "Height",
-          "options__1": {
-            "label": "Medium"
-          },
-          "options__2": {
-            "label": "Large"
-          },
-          "options__3": {
-            "label": "Full screen"
-          }
-        },
-        "autoplay": {
-          "label": "Change slides automatically",
-          "info": "Stops while a customer points at the slideshow, and stays still for people who ask their device for less motion."
-        },
-        "interval": {
-          "label": "Seconds per slide"
-        },
-        "color_scheme": {
-          "label": "Colour scheme",
-          "info": "Sets the button colours."
-        }
-      },
-      "blocks": {
-        "slide": {
-          "name": "Slide",
-          "settings": {
-            "image": {
-              "label": "Image"
-            },
-            "image_mobile": {
-              "label": "Image on phones",
-              "info": "Optional. A portrait picture works best."
-            },
-            "heading": {
-              "label": "Heading"
-            },
-            "text": {
-              "label": "Text"
-            },
-            "button_label": {
-              "label": "First button label"
-            },
-            "button_link": {
-              "label": "First button link"
-            },
-            "button_label_2": {
-              "label": "Second button label"
-            },
-            "button_link_2": {
-              "label": "Second button link"
-            },
-            "position": {
-              "label": "Text position",
-              "options__1": {
-                "label": "Bottom left"
-              },
-              "options__2": {
-                "label": "Bottom centre"
-              },
-              "options__3": {
-                "label": "Middle left"
-              },
-              "options__4": {
-                "label": "Middle centre"
-              }
-            },
-            "text_color": {
-              "label": "Text colour",
-              "options__1": {
-                "label": "Light"
-              },
-              "options__2": {
-                "label": "Dark"
-              }
-            },
-            "overlay": {
-              "label": "Shade behind the text"
-            }
-          }
-        }
-      },
-      "presets": {
-        "preset__1": {
-          "name": "Slideshow"
-        }
-      }
-    },
     "main-list-collections": {
       "name": "Collections list",
       "settings": {
@@ -158,8 +63,126 @@
         }
       }
     },
+    "shop-by-need": {
+      "name": "Shop by need",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "heading_size": {
+          "label": "Heading size",
+          "options__1": {
+            "label": "Small"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Large"
+          }
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "blocks": {
+        "need": {
+          "name": "Need",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "criteria": {
+              "label": "What you selected for",
+              "info": "One per line, such as Under 1.3 kg."
+            },
+            "collection": {
+              "label": "Collection"
+            },
+            "link": {
+              "label": "Link",
+              "info": "Leave empty to open the collection."
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "Shop by need"
+        }
+      }
+    },
     "cart-drawer": {
       "name": "Cart drawer"
+    },
+    "tabbed_collections": {
+      "name": "Tabbed collections",
+      "settings": {
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "heading_size": {
+          "label": "Heading size",
+          "options__1": {
+            "label": "Small"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Large"
+          }
+        },
+        "description": {
+          "label": "Description"
+        },
+        "products_to_show": {
+          "label": "Products per tab"
+        },
+        "columns": {
+          "label": "Columns on desktop"
+        },
+        "columns_mobile": {
+          "label": "Columns on mobile",
+          "options__1": {
+            "label": "1 column"
+          },
+          "options__2": {
+            "label": "2 columns"
+          }
+        },
+        "show_view_all": {
+          "label": "Show “View all” link"
+        },
+        "view_all_label": {
+          "label": "“View all” label"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "blocks": {
+        "tab": {
+          "name": "Tab",
+          "settings": {
+            "collection": {
+              "label": "Collection"
+            },
+            "label": {
+              "label": "Tab label",
+              "info": "Defaults to the collection title."
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "Tabbed collections"
+        }
+      }
     },
     "video": {
       "name": "Video",
@@ -231,11 +254,67 @@
     "pickup-availability": {
       "name": "Pickup availability"
     },
+    "brand-list": {
+      "name": "Brands",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "heading_size": {
+          "label": "Heading size",
+          "options__1": {
+            "label": "Small"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Large"
+          }
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "blocks": {
+        "brand": {
+          "name": "Brand",
+          "settings": {
+            "collection": {
+              "label": "Collection",
+              "info": "A collection with everything from this brand. Until you choose one, the section lists the vendors of your store."
+            },
+            "label": {
+              "label": "Name",
+              "info": "Leave empty to use the collection title."
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "Brands"
+        }
+      }
+    },
     "main-cart": {
       "name": "Cart",
       "settings": {
         "color_scheme": {
           "label": "Colour scheme"
+        }
+      }
+    },
+    "product-details": {
+      "name": "Product details",
+      "settings": {
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "Product details"
         }
       }
     },
@@ -378,43 +457,6 @@
     "cart-icon-bubble": {
       "name": "Cart count"
     },
-    "collection-index": {
-      "name": "Collection index",
-      "settings": {
-        "heading": {
-          "label": "Heading"
-        },
-        "show_count": {
-          "label": "Show number of products"
-        },
-        "color_scheme": {
-          "label": "Colour scheme"
-        }
-      },
-      "blocks": {
-        "collection": {
-          "name": "Collection",
-          "settings": {
-            "collection": {
-              "label": "Collection"
-            },
-            "title": {
-              "label": "Name",
-              "info": "Leave empty to use the collection name."
-            },
-            "image": {
-              "label": "Image",
-              "info": "Leave empty to use the collection image."
-            }
-          }
-        }
-      },
-      "presets": {
-        "preset__1": {
-          "name": "Collection index"
-        }
-      }
-    },
     "featured-collection": {
       "name": "Featured collection",
       "settings": {
@@ -514,30 +556,108 @@
         }
       }
     },
+    "promo-grid": {
+      "name": "Promo grid",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "heading_size": {
+          "label": "Heading size",
+          "options__1": {
+            "label": "Small"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Large"
+          }
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "blocks": {
+        "promo": {
+          "name": "Promotion",
+          "settings": {
+            "size": {
+              "label": "Size",
+              "info": "One large, one wide and two small tiles fill the grid.",
+              "options__1": {
+                "label": "Large"
+              },
+              "options__2": {
+                "label": "Wide"
+              },
+              "options__3": {
+                "label": "Small"
+              }
+            },
+            "product": {
+              "label": "Product"
+            },
+            "show_price": {
+              "label": "Show the product price"
+            },
+            "figure": {
+              "label": "Figure",
+              "info": "A short number, such as 14.2."
+            },
+            "unit": {
+              "label": "Unit",
+              "info": "What the figure means, such as hours on one charge."
+            },
+            "heading": {
+              "label": "Heading",
+              "info": "Leave empty to use the product title."
+            },
+            "text": {
+              "label": "Text"
+            },
+            "image": {
+              "label": "Picture",
+              "info": "Leave empty to use the product picture."
+            },
+            "link": {
+              "label": "Link",
+              "info": "Leave empty to link to the product."
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "Promo grid"
+        }
+      }
+    },
     "header": {
       "name": "Header",
       "settings": {
+        "departments_menu": {
+          "label": "Departments menu",
+          "info": "Opens from the button at the start of the second row. Second-level links appear under each department."
+        },
+        "departments_label": {
+          "label": "Departments button"
+        },
         "menu": {
           "label": "Menu"
         },
-        "layout": {
-          "label": "Layout",
-          "options__1": {
-            "label": "Logo left, menu centre"
-          },
-          "options__2": {
-            "label": "Logo centre, menu in drawer"
-          }
+        "search_categories": {
+          "label": "Let customers search one category",
+          "info": "Lists your product types next to the search field. For it to narrow the results, add the Product type filter in Shopify's Search & Discovery app."
+        },
+        "phone_label": {
+          "label": "Text above the phone number"
+        },
+        "phone": {
+          "label": "Phone number"
         },
         "sticky": {
           "label": "Stick to top on scroll"
-        },
-        "transparent_home": {
-          "label": "See-through over the first section on the home page",
-          "info": "Best when the home page starts with a slideshow or hero image. Text over the image is white."
-        },
-        "show_search": {
-          "label": "Show search"
         },
         "show_account": {
           "label": "Show account link"
@@ -545,15 +665,11 @@
         "customer_account_menu": {
           "label": "Customer account menu"
         },
-        "mega_menu_images": {
-          "label": "Show collection images in mega menus",
-          "info": "Uses the images of the collections linked in the menu."
-        },
-        "show_bottom_border": {
-          "label": "Show bottom border"
-        },
         "color_scheme": {
           "label": "Colour scheme"
+        },
+        "nav_color_scheme": {
+          "label": "Color scheme of the second row"
         }
       }
     },
@@ -805,6 +921,85 @@
         }
       }
     },
+    "spec-highlight": {
+      "name": "Product with callouts",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "heading_size": {
+          "label": "Heading size",
+          "options__1": {
+            "label": "Small"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Large"
+          }
+        },
+        "text": {
+          "label": "Text"
+        },
+        "product": {
+          "label": "Product"
+        },
+        "image": {
+          "label": "Picture",
+          "info": "A landscape picture on a plain background works best. Leave empty to use the product picture."
+        },
+        "fade_edges": {
+          "label": "Fade the edges of the picture into the background"
+        },
+        "button_label": {
+          "label": "Button"
+        },
+        "link": {
+          "label": "Link",
+          "info": "Leave empty to link to the product."
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "blocks": {
+        "callout": {
+          "name": "Callout",
+          "settings": {
+            "figure": {
+              "label": "Figure"
+            },
+            "unit": {
+              "label": "Unit"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "side": {
+              "label": "Side",
+              "options__1": {
+                "label": "Left"
+              },
+              "options__2": {
+                "label": "Right"
+              }
+            },
+            "height": {
+              "label": "Height on the picture"
+            },
+            "reach": {
+              "label": "How far the line reaches into the picture"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "Product with callouts"
+        }
+      }
+    },
     "main-404": {
       "name": "404 page",
       "settings": {
@@ -816,14 +1011,8 @@
     "main-product": {
       "name": "Product information",
       "settings": {
-        "media_layout": {
-          "label": "Media layout on desktop",
-          "options__1": {
-            "label": "Stacked"
-          },
-          "options__2": {
-            "label": "Grid"
-          }
+        "show_breadcrumbs": {
+          "label": "Show breadcrumbs"
         },
         "media_ratio": {
           "label": "Media ratio",
@@ -856,6 +1045,19 @@
     "main-collection": {
       "name": "Product grid",
       "settings": {
+        "show_breadcrumbs": {
+          "label": "Show breadcrumbs"
+        },
+        "default_view": {
+          "label": "Products open as",
+          "info": "Customers can switch, and the theme remembers their choice.",
+          "options__1": {
+            "label": "Grid"
+          },
+          "options__2": {
+            "label": "List"
+          }
+        },
         "show_description": {
           "label": "Show collection description"
         },
@@ -1127,78 +1329,22 @@
           "name": "Announcement bar"
         }
       }
-    },
-    "tabbed_collections": {
-      "name": "Tabbed collections",
+    }
+  },
+  "blocks": {
+    "key-figures": {
+      "name": "Key figures",
       "settings": {
-        "eyebrow": {
-          "label": "Eyebrow"
-        },
-        "heading": {
-          "label": "Heading"
-        },
-        "heading_size": {
-          "label": "Heading size",
-          "options__1": {
-            "label": "Small"
-          },
-          "options__2": {
-            "label": "Medium"
-          },
-          "options__3": {
-            "label": "Large"
-          }
-        },
-        "description": {
-          "label": "Description"
-        },
-        "products_to_show": {
-          "label": "Products per tab"
-        },
-        "columns": {
-          "label": "Columns on desktop"
-        },
-        "columns_mobile": {
-          "label": "Columns on mobile",
-          "options__1": {
-            "label": "1 column"
-          },
-          "options__2": {
-            "label": "2 columns"
-          }
-        },
-        "show_view_all": {
-          "label": "Show “View all” link"
-        },
-        "view_all_label": {
-          "label": "“View all” label"
-        },
-        "color_scheme": {
-          "label": "Color scheme"
-        }
-      },
-      "blocks": {
-        "tab": {
-          "name": "Tab",
-          "settings": {
-            "collection": {
-              "label": "Collection"
-            },
-            "label": {
-              "label": "Tab label",
-              "info": "Defaults to the collection title."
-            }
-          }
+        "paragraph__1": {
+          "content": "Shows the first four entries of the product metafield specs.figures, a list of short texts such as Battery: 14.2 h."
         }
       },
       "presets": {
         "preset__1": {
-          "name": "Tabbed collections"
+          "name": "Key figures"
         }
       }
-    }
-  },
-  "blocks": {
+    },
     "vendor": {
       "name": "Vendor",
       "settings": {
@@ -1209,34 +1355,6 @@
       "presets": {
         "preset__1": {
           "name": "Vendor"
-        }
-      }
-    },
-    "size-guide": {
-      "name": "Size guide",
-      "settings": {
-        "label": {
-          "label": "Label"
-        },
-        "option_name": {
-          "label": "Show when the product has this option",
-          "info": "For example Size. Leave empty to show it on every product."
-        },
-        "page": {
-          "label": "Page",
-          "info": "Optional. Connect it to a product metafield to show a different guide per product."
-        },
-        "table": {
-          "label": "Size table",
-          "info": "Used when no page is chosen. One row per line, with commas between the cells. The first row is the heading."
-        },
-        "note": {
-          "label": "Note under the table"
-        }
-      },
-      "presets": {
-        "preset__1": {
-          "name": "Size guide"
         }
       }
     },
@@ -1299,6 +1417,22 @@
       "presets": {
         "preset__1": {
           "name": "Heading"
+        }
+      }
+    },
+    "downloads": {
+      "name": "Manuals and downloads",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "paragraph__1": {
+          "content": "Lists the files in the product metafield specs.downloads. A file's alt text becomes its name. Products without files show nothing."
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "Manuals and downloads"
         }
       }
     },
@@ -1397,6 +1531,23 @@
         }
       }
     },
+    "specs": {
+      "name": "Specification table",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "metafield_key": {
+          "label": "Metafield key",
+          "info": "The part after specs. in the product metafield. Use a list of short texts, such as Weight: 1.24 kg. A line without a colon starts a new group."
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "Specification table"
+        }
+      }
+    },
     "text": {
       "name": "Text",
       "settings": {
@@ -1414,10 +1565,32 @@
       }
     },
     "description": {
-      "name": "Product description",
+      "name": "Description",
+      "settings": {
+        "heading": {
+          "label": "Heading",
+          "info": "Leave empty to show the text without a panel."
+        }
+      },
       "presets": {
         "preset__1": {
-          "name": "Product description"
+          "name": "Description"
+        }
+      }
+    },
+    "in-the-box": {
+      "name": "In the box",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "paragraph__1": {
+          "content": "Lists the product metafield specs.in_the_box, a list of short texts. Products without it show nothing."
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "In the box"
         }
       }
     },
@@ -1472,6 +1645,9 @@
           "options__3": {
             "label": "Large"
           }
+        },
+        "show_rating": {
+          "label": "Show rating"
         }
       },
       "presets": {
@@ -1518,26 +1694,6 @@
           "name": "Quantity selector"
         }
       }
-    },
-    "specs": {
-      "name": "Specification table",
-      "settings": {
-        "heading": {
-          "label": "Heading"
-        },
-        "metafield_key": {
-          "label": "Metafield key",
-          "info": "Reads the product metafield in the \"specs\" namespace with this key. Use a JSON list of objects with label and value, or a list of single-line text lines such as \"Display: 14in 2.8K OLED\"."
-        },
-        "open": {
-          "label": "Open by default"
-        }
-      },
-      "presets": {
-        "preset__1": {
-          "name": "Specification table"
-        }
-      }
     }
   },
   "settings_schema": {
@@ -1553,8 +1709,15 @@
               "label": "Background gradient",
               "info": "Replaces the background colour when set."
             },
+            "panel": {
+              "label": "Panels and cards",
+              "info": "Product cards, tables and other boxes that lie on the background."
+            },
             "text": {
               "label": "Text"
+            },
+            "heading": {
+              "label": "Heading"
             },
             "button": {
               "label": "Solid button background"
@@ -1570,9 +1733,6 @@
             },
             "border": {
               "label": "Borders and rules"
-            },
-            "heading": {
-              "label": "Heading"
             }
           }
         }
@@ -1610,6 +1770,13 @@
         },
         "body_scale": {
           "label": "Size"
+        },
+        "header__3": {
+          "content": "Figures"
+        },
+        "figure_font": {
+          "label": "Font for large figures",
+          "info": "Used for numbers such as battery life. A condensed font fits best."
         }
       }
     },
@@ -1637,13 +1804,13 @@
     "product_cards": {
       "name": "Product cards",
       "settings": {
-        "card_layout": {
-          "label": "Grid",
+        "card_grid": {
+          "label": "Product grid",
           "options__1": {
-            "label": "Edge to edge"
+            "label": "Joined, with hairlines"
           },
           "options__2": {
-            "label": "Spaced, within the page"
+            "label": "Apart, with rounded corners"
           }
         },
         "card_image_ratio": {
@@ -1658,7 +1825,7 @@
             "label": "Portrait (3:4)"
           },
           "options__4": {
-            "label": "Tall (2:3)"
+            "label": "Landscape (4:3)"
           }
         },
         "card_hover_image": {
@@ -1667,9 +1834,16 @@
         "card_show_vendor": {
           "label": "Show vendor"
         },
+        "card_show_specs": {
+          "label": "Show key specs",
+          "info": "Reads the product metafield specs.highlights, a list of short texts. Three are shown in the grid, all of them in the list view."
+        },
         "card_show_rating": {
           "label": "Show product rating",
           "info": "Uses the product's rating metafield."
+        },
+        "card_show_stock": {
+          "label": "Show stock"
         },
         "card_quick_add": {
           "label": "Show quick add button"

@@ -11,12 +11,12 @@
       {%- endif -%}
     </div>
 
-    <div class="grid grid--articles">
+    <div class="guides">
       {%- for article in blog.articles limit: section.settings.posts_to_show -%}
-        <article class="article-card" data-animate>
+        <article class="article-card">
           {%- if article.image -%}
             <a href="{{ article.url }}" class="media media--landscape" tabindex="-1" aria-hidden="true">
-              {{ article.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900', sizes: '(min-width: 990px) 33vw, 100vw', alt: article.image.alt }}
+              {{ article.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900', sizes: '(min-width: 990px) 50vw, 100vw', alt: article.image.alt }}
             </a>
           {%- endif -%}
           <h3 class="article-card__title"><a href="{{ article.url }}">{{ article.title | escape }}</a></h3>
@@ -28,7 +28,7 @@
       {%- else -%}
         {%- for i in (1..3) -%}
           <article class="article-card">
-            <div class="media media--landscape">{{ 'blog-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+            <div class="media media--landscape">{{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}</div>
             <h3 class="article-card__title">{{ 'onboarding.article_title' | t }}</h3>
             <p class="article-card__excerpt">{{ 'onboarding.article_excerpt' | t }}</p>
           </article>

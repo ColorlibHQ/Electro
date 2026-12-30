@@ -24,7 +24,7 @@
           {%- endif -%}
         {%- else -%}
           <details class="accordion" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
-            <summary>{{ block.settings.question | escape }}{% render 'icon', name: 'plus' %}</summary>
+            <summary>{{ block.settings.question | escape }}{% render 'icon', name: 'chevron-down' %}</summary>
             <div class="rte">{{ block.settings.answer }}</div>
           </details>
         {%- endif -%}
