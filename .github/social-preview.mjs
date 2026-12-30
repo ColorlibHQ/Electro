@@ -22,46 +22,27 @@ const { chromium } = pw.chromium ? pw : pw.default;
 const hero = readFileSync(join(here, 'screenshots/hero.jpg')).toString('base64');
 
 const html = `<!doctype html><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500&display=swap">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { width: 1280px; height: 640px; overflow: hidden;
-         font-family: Montserrat, Georgia, serif; }
-  .card { position: relative; width: 1280px; height: 640px; background: #15161d;
-          display: grid; grid-template-columns: 730px 550px; }
-  .body { padding: 74px 56px 62px 76px; display: flex; flex-direction: column; }
-  /* Zooms past the storefront's own headline into the lower-right of the shot.
-     A plain "cover" lands on that headline, which then sits beside this card's
-     headline and reads as two competing designs. hero.jpg is 1200x675; this
-     shows roughly x 877-1200, y 300-675 scaled into the 550x640 panel. */
-  .shot { position: relative; background: url(data:image/jpeg;base64,${hero}) no-repeat;
-          background-size: 2044px 1150px; background-position: -1494px -510px; }
-  .shot::before { content: ''; position: absolute; inset: 0;
-                  background: linear-gradient(90deg, #15161d 0%, #15161d8c 12%, transparent 34%); }
-  .kicker { font-family: Roboto, Montserrat, sans-serif; font-size: 19px; letter-spacing: .34em;
-            text-transform: uppercase; color: #d10024; font-weight: 600; }
-  h1 { font-size: 124px; line-height: .95; font-weight: 400; color: #fff;
-       letter-spacing: -.02em; margin-top: 22px; }
-  h1 b { font-weight: 700; color: #d10024; }
-  p { font-family: Roboto, Montserrat, sans-serif; font-size: 27px; line-height: 1.38;
-      color: rgba(255,255,255,.82); font-weight: 300; margin-top: 26px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto;
-           font-family: Roboto, Montserrat, sans-serif; }
-  .chip { font-size: 17px; color: rgba(255,255,255,.9); white-space: nowrap;
-          border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 8px 18px; }
-  .chip--on { background: #d10024; border-color: #d10024; color: #fff; font-weight: 600; }
-  .by { position: absolute; right: 46px; bottom: 40px; font-family: Roboto, Montserrat, sans-serif;
-        font-size: 17px; letter-spacing: .18em; text-transform: uppercase;
-        color: rgba(255,255,255,.75); text-shadow: 0 1px 12px rgba(0,0,0,.85); }
+  body { width: 1280px; height: 640px; overflow: hidden; background: #eceef2; color: #111418; font-family: Barlow, sans-serif; }
+  .card { position: relative; width: 1280px; height: 640px; padding: 56px 0 0 64px; }
+  .kicker { font-size: 24px; font-weight: 500; color: #d10024; }
+  h1 { margin-top: 6px; font-size: 92px; line-height: 1; font-weight: 600; letter-spacing: -.02em; }
+  p { width: 400px; margin-top: 18px; font-size: 27px; line-height: 1.35; }
+  dl { display: grid; grid-template-columns: 1fr 1fr; width: 400px; margin-top: 40px; border: 1px solid #c9ced6; background: #fff; }
+  dl div { display: flex; flex-direction: column-reverse; padding: 14px 18px; border: 1px solid #c9ced6; margin: -1px 0 0 -1px; }
+  dd { font: 500 46px/1 'Barlow Condensed'; }
+  dt { font-size: 18px; color: #4b525c; }
+  .shot { position: absolute; left: 520px; top: 56px; width: 860px; height: 700px; border: 1px solid #c9ced6; border-radius: 6px;
+          background: url(data:image/jpeg;base64,${hero}) no-repeat 0 0 / 1010px auto; }
 </style>
 <div class="card">
-  <div class="body">
-    <div class="kicker">Free Shopify theme</div>
-    <h1>ELEC<b>TRO</b></h1>
-    <p>For computing and audio stores — built on Online&nbsp;Store&nbsp;2.0 theme blocks.</p>
-    <div class="chips"><span class="chip chip--on">Free</span><span class="chip">Theme blocks</span><span class="chip">Spec table</span><span class="chip">No jQuery</span></div>
-  </div>
-  <div class="shot"><div class="by">Colorlib</div></div>
+  <div class="kicker">Free Shopify theme</div>
+  <h1>Electro</h1>
+  <p>For products people compare by the numbers.</p>
+  <dl><div><dt>Styles</dt><dd>3</dd></div><div><dt>Theme blocks</dt><dd>18</dd></div><div><dt>Dependencies</dt><dd>0</dd></div><div><dt>Download</dt><dd>125 KB</dd></div></dl>
+  <div class="shot"></div>
 </div>`;
 
 const tmp = join(here, '.social-preview.tmp.html');

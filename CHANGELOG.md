@@ -2,6 +2,49 @@
 
 All notable changes to the Electro Shopify theme.
 
+## 2.0.0 — 2026-12-30
+
+### Read before updating
+- **Customer accounts.** Shopify has deprecated legacy customer accounts, so this version no
+  longer contains the old login, register, order and address pages. A store that still uses
+  legacy accounts is moved to Shopify's current customer accounts when it publishes a theme
+  without those pages. Customers then sign in with a code sent by email instead of a password.
+- **New design.** Homepage, product page, header, footer and cards have new layouts. Add 2.0
+  next to your live theme, set it up in the editor, then publish it.
+- **Specifications.** The `specs.table` metafield from 1.x keeps working. The other metafields
+  are new and optional; the README lists them.
+
+### Added
+- Header with a large search field on every screen size, a choice of category, an "All
+  departments" panel and a support phone number.
+- Sections: promo grid, shop by need, spec highlight, brand list, product details, video,
+  questions and answers, testimonials, and local pickup availability.
+- Blocks: key figures, in the box, and manuals and downloads.
+- Groups in the specification table.
+- Spec chips and stock on product cards.
+- List view on collection and search pages, next to the grid.
+- Filters in a permanent column on wide screens.
+- Gift cards: send to someone else, with a message and a delivery date. The gift card page now
+  has a QR code, a copy button and Apple Wallet.
+- Shop Pay Installments on the product page and in the cart, for stores that have it.
+- Quick add for products with options: choose one on the card without opening the product.
+- Shopify's account menu in the header.
+- A choice between a joined product grid and separate cards.
+- Three complete styles, each with four colour schemes: Electro, Electro Home and Electro Studio.
+- Minimum, maximum and step quantities on product pages and in the cart, where a product has them.
+- Shopify's standard storefront events, so apps and assistants can follow and update the cart.
+- A page template for questions and answers.
+
+### Changed
+- New typography and colours. Text and button colours in the default sections of the three
+  styles meet WCAG AA.
+- Filters show the number of matching products, and changes are announced to screen readers.
+- Changing a variant updates price, stock, instalments and pickup without reloading the page.
+
+### Removed
+- Legacy customer account templates and sections (see above).
+- Shop texts that nothing used.
+
 ## 1.0.1 — 2026-12-30
 
 ### Fixed
