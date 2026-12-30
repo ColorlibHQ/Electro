@@ -28,6 +28,8 @@ All notable changes to the Electro Shopify theme.
   has a QR code, a copy button and Apple Wallet.
 - Shop Pay Installments on the product page and in the cart, for stores that have it.
 - Quick add for products with options: choose one on the card without opening the product.
+- Parallax switch for the photo banner and image with text. It is plain CSS, and it stays still for
+  visitors who ask their device for less motion.
 - Shopify's account menu in the header.
 - A choice between a joined product grid and separate cards.
 - Three complete styles, each with four colour schemes: Electro, Electro Home and Electro Studio.
