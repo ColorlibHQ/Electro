@@ -8,12 +8,19 @@
         "announcement-1": {
           "type": "announcement",
           "settings": {
-            "text": "Free shipping on orders over $100"
+            "text": "Free delivery on orders over $100"
+          }
+        },
+        "announcement-2": {
+          "type": "announcement",
+          "settings": {
+            "text": "Need advice? Write to us"
           }
         }
       },
       "block_order": [
-        "announcement-1"
+        "announcement-1",
+        "announcement-2"
       ],
       "settings": {
         "color_scheme": "scheme_3",
@@ -23,15 +30,16 @@
     "header": {
       "type": "header",
       "settings": {
+        "departments_menu": "main-menu",
+        "departments_label": "All departments",
         "menu": "main-menu",
-        "layout": "center",
+        "search_categories": true,
+        "phone_label": "Questions? Call us",
         "sticky": true,
-        "show_search": true,
         "show_account": true,
-        "show_bottom_border": true,
-        "color_scheme": "scheme_1",
-        "transparent_home": true,
-        "mega_menu_images": true
+        "customer_account_menu": "customer-account-main-menu",
+        "color_scheme": "scheme_2",
+        "nav_color_scheme": "scheme_2"
       }
     }
   },

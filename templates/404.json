@@ -1,6 +1,13 @@
 {
   "sections": {
-    "main": { "type": "main-404", "settings": { "color_scheme": "scheme_1" } }
+    "main": {
+      "type": "main-404",
+      "settings": {
+        "color_scheme": "scheme_1"
+      }
+    }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }

@@ -27,21 +27,21 @@
         "g2": {
           "type": "group",
           "settings": {
-            "title": "Returns"
+            "title": "Returns and warranty"
           }
         },
         "q3": {
           "type": "question",
           "settings": {
             "question": "How long do I have to send something back?",
-            "answer": "<p>Thirty days from the day it arrives, unworn and with its labels.</p>"
+            "answer": "<p>Thirty days from the day it arrives, with everything that came in the box.</p>"
           }
         },
         "q4": {
           "type": "question",
           "settings": {
-            "question": "Can I swap a size?",
-            "answer": "<p>Yes. Tell us the size you need when you start the return and we will send it as soon as yours is on its way.</p>"
+            "question": "What if it breaks after a year?",
+            "answer": "<p>Say how long your warranty lasts. Ask for the order number and a short description of the fault.</p>"
           }
         }
       },

@@ -1,147 +1,258 @@
 {
   "sections": {
-    "slideshow": {
-      "type": "slideshow",
+    "promos": {
+      "type": "promo-grid",
       "blocks": {
-        "slide-1": {
-          "type": "slide",
+        "promo-1": {
+          "type": "promo",
           "settings": {
-            "heading": "New season,\nfewer pieces",
-            "text": "<p>Clothes to wear often and keep for years.</p>",
-            "button_label": "Shop new arrivals",
-            "button_label_2": "All categories",
-            "position": "bottom-left",
-            "text_color": "light",
-            "overlay": 35
+            "size": "large",
+            "figure": "14.2",
+            "unit": "hours on one charge",
+            "show_price": true
           }
         },
-        "slide-2": {
-          "type": "slide",
+        "promo-2": {
+          "type": "promo",
           "settings": {
-            "heading": "Built around\none good jacket",
-            "text": "<p>Tailoring that works on a Tuesday.</p>",
-            "button_label": "Shop tailoring",
-            "position": "bottom-left",
-            "text_color": "light",
-            "overlay": 35
+            "size": "wide",
+            "figure": "27\"",
+            "unit": "and nothing else on the desk",
+            "show_price": true
+          }
+        },
+        "promo-3": {
+          "type": "promo",
+          "settings": {
+            "size": "small",
+            "figure": "38",
+            "unit": "dB less noise",
+            "show_price": true
+          }
+        },
+        "promo-4": {
+          "type": "promo",
+          "settings": {
+            "size": "small",
+            "figure": "59",
+            "unit": "grams",
+            "show_price": true
           }
         }
       },
       "block_order": [
-        "slide-1",
-        "slide-2"
+        "promo-1",
+        "promo-2",
+        "promo-3",
+        "promo-4"
       ],
       "settings": {
-        "label": "Featured collections",
-        "height": "full",
-        "autoplay": false,
-        "interval": 6,
-        "color_scheme": "scheme_3"
+        "heading": "",
+        "heading_size": "h2",
+        "color_scheme": "scheme_1"
       }
     },
-    "new-arrivals": {
-      "type": "featured-collection",
+    "needs": {
+      "type": "shop-by-need",
+      "blocks": {
+        "need-1": {
+          "type": "need",
+          "settings": {
+            "heading": "For travel",
+            "criteria": "Under 1.3 kg\n12 hours or more on battery"
+          }
+        },
+        "need-2": {
+          "type": "need",
+          "settings": {
+            "heading": "For video editing",
+            "criteria": "32 GB of memory or more\nColor-accurate screen"
+          }
+        },
+        "need-3": {
+          "type": "need",
+          "settings": {
+            "heading": "For a quiet desk",
+            "criteria": "Silent keys and switches\nNo fan, or under 25 dB"
+          }
+        },
+        "need-4": {
+          "type": "need",
+          "settings": {
+            "heading": "For calls",
+            "criteria": "Clear microphone\nWorks with laptop and phone"
+          }
+        }
+      },
+      "block_order": [
+        "need-1",
+        "need-2",
+        "need-3",
+        "need-4"
+      ],
       "settings": {
-        "heading": "New arrivals",
+        "heading": "What do you need it for?",
         "heading_size": "h2",
-        "layout": "grid",
+        "color_scheme": "scheme_1"
+      }
+    },
+    "popular": {
+      "type": "tabbed-collections",
+      "blocks": {
+        "tab-1": {
+          "type": "tab",
+          "settings": {}
+        },
+        "tab-2": {
+          "type": "tab",
+          "settings": {}
+        },
+        "tab-3": {
+          "type": "tab",
+          "settings": {}
+        },
+        "tab-4": {
+          "type": "tab",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "tab-1",
+        "tab-2",
+        "tab-3",
+        "tab-4"
+      ],
+      "settings": {
+        "heading": "Popular right now",
+        "heading_size": "h2",
         "products_to_show": 8,
         "columns": 4,
         "columns_mobile": "2",
         "show_view_all": true,
-        "view_all_label": "View all",
+        "view_all_label": "See them all",
         "color_scheme": "scheme_1"
       }
     },
-    "collection-index": {
-      "type": "collection-index",
+    "highlight": {
+      "type": "spec-highlight",
       "blocks": {
-        "collection-1": {
-          "type": "collection",
-          "settings": {}
-        },
-        "collection-2": {
-          "type": "collection",
-          "settings": {}
-        },
-        "collection-3": {
-          "type": "collection",
-          "settings": {}
-        },
-        "collection-4": {
-          "type": "collection",
-          "settings": {}
-        },
-        "collection-5": {
-          "type": "collection",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "collection-1",
-        "collection-2",
-        "collection-3",
-        "collection-4",
-        "collection-5"
-      ],
-      "settings": {
-        "heading": "Shop by category",
-        "show_count": true,
-        "color_scheme": "scheme_2"
-      }
-    },
-    "story": {
-      "type": "image-with-text",
-      "blocks": {
-        "heading": {
-          "type": "heading",
+        "callout-1": {
+          "type": "callout",
           "settings": {
-            "heading": "Made slowly, on purpose",
-            "size": "h1"
+            "figure": "75%",
+            "unit": "layout",
+            "text": "Arrow keys stay, the number pad goes.",
+            "side": "left",
+            "height": 28,
+            "reach": 22
           }
         },
-        "text": {
-          "type": "text",
+        "callout-2": {
+          "type": "callout",
           "settings": {
-            "text": "<p>We make small runs with family workshops, and we repair what we sell. If a seam gives way, send it back and we will fix it.</p>"
+            "figure": "",
+            "unit": "",
+            "text": "Keycaps in PBT, which does not turn shiny.",
+            "side": "left",
+            "height": 68,
+            "reach": 26
           }
         },
-        "button": {
-          "type": "button",
+        "callout-3": {
+          "type": "callout",
           "settings": {
-            "label": "How we work",
-            "style": "outline"
+            "figure": "1.2",
+            "unit": "mm to the first click",
+            "text": "",
+            "side": "right",
+            "height": 28,
+            "reach": 22
+          }
+        },
+        "callout-4": {
+          "type": "callout",
+          "settings": {
+            "figure": "200",
+            "unit": "hours without the backlight",
+            "text": "",
+            "side": "right",
+            "height": 68,
+            "reach": 26
           }
         }
       },
       "block_order": [
-        "heading",
-        "text",
-        "button"
+        "callout-1",
+        "callout-2",
+        "callout-3",
+        "callout-4"
       ],
       "settings": {
-        "width": "full",
-        "image_ratio": "landscape",
-        "image_position": "right",
-        "vertical_alignment": "center",
+        "heading": "A closer look",
+        "heading_size": "h1",
+        "text": "",
+        "fade_edges": true,
+        "button_label": "See the product",
+        "color_scheme": "scheme_3"
+      }
+    },
+    "brands": {
+      "type": "brand-list",
+      "blocks": {
+        "brand-1": {
+          "type": "brand",
+          "settings": {}
+        },
+        "brand-2": {
+          "type": "brand",
+          "settings": {}
+        },
+        "brand-3": {
+          "type": "brand",
+          "settings": {}
+        },
+        "brand-4": {
+          "type": "brand",
+          "settings": {}
+        },
+        "brand-5": {
+          "type": "brand",
+          "settings": {}
+        },
+        "brand-6": {
+          "type": "brand",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "brand-1",
+        "brand-2",
+        "brand-3",
+        "brand-4",
+        "brand-5",
+        "brand-6"
+      ],
+      "settings": {
+        "heading": "Brands",
+        "heading_size": "h2",
         "color_scheme": "scheme_1"
       }
     },
-    "best-sellers": {
+    "deals": {
       "type": "featured-collection",
       "settings": {
-        "heading": "Worn on repeat",
+        "heading": "Reduced this week",
         "heading_size": "h2",
         "layout": "carousel",
         "products_to_show": 8,
         "columns": 4,
         "columns_mobile": "2",
         "show_view_all": true,
-        "view_all_label": "View all",
+        "view_all_label": "See all offers",
         "color_scheme": "scheme_1"
       }
     },
-    "testimonials": {
+    "reviews": {
       "type": "testimonials",
       "blocks": {
         "testimonial-1": {
@@ -166,16 +277,16 @@
         "heading": "What customers say",
         "heading_size": "h2",
         "per_row": 3,
-        "color_scheme": "scheme_2"
+        "color_scheme": "scheme_1"
       }
     },
-    "journal": {
+    "guides": {
       "type": "blog-posts",
       "settings": {
-        "heading": "Journal",
+        "heading": "Buying guides",
         "heading_size": "h2",
         "blog": "news",
-        "posts_to_show": 3,
+        "posts_to_show": 4,
         "show_excerpt": true,
         "show_view_all": true,
         "color_scheme": "scheme_1"
@@ -183,12 +294,13 @@
     }
   },
   "order": [
-    "slideshow",
-    "new-arrivals",
-    "collection-index",
-    "story",
-    "best-sellers",
-    "testimonials",
-    "journal"
+    "promos",
+    "needs",
+    "popular",
+    "highlight",
+    "brands",
+    "deals",
+    "reviews",
+    "guides"
   ]
 }

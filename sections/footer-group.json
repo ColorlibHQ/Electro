@@ -8,8 +8,8 @@
         "newsletter-1": {
           "type": "newsletter",
           "settings": {
-            "heading": "Letters, not noise",
-            "text": "<p>One email when something new arrives. Nothing in between.</p>"
+            "heading": "New arrivals and price drops",
+            "text": "<p>One email a week. Unsubscribe with one click.</p>"
           }
         },
         "menu-1": {
@@ -22,7 +22,7 @@
         "menu-2": {
           "type": "menu",
           "settings": {
-            "heading": "Explore",
+            "heading": "Departments",
             "menu": "main-menu"
           }
         },

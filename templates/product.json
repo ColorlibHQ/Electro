@@ -5,13 +5,19 @@
       "blocks": {
         "vendor": {
           "type": "vendor",
-          "settings": {}
+          "settings": {
+            "link_to_vendor": true
+          }
         },
         "title": {
           "type": "title",
           "settings": {
             "size": "h2"
           }
+        },
+        "key-figures": {
+          "type": "key-figures",
+          "settings": {}
         },
         "price": {
           "type": "price",
@@ -44,55 +50,91 @@
             "threshold": 10
           }
         },
-        "description": {
-          "type": "description",
-          "settings": {}
-        },
-        "shipping": {
-          "type": "accordion",
+        "promise": {
+          "type": "text",
           "settings": {
-            "heading": "Shipping and returns",
-            "content": "<p>Free standard shipping on orders over $100. Returns accepted within 30 days.</p>"
-          }
-        },
-        "size-guide": {
-          "type": "size-guide",
-          "settings": {
-            "label": "Size guide"
-          }
-        },
-        "care": {
-          "type": "accordion",
-          "settings": {
-            "heading": "Fabric and care",
-            "content": "<p>Wash cool, inside out, and dry flat. Press on low through a cloth.</p>"
+            "text": "<p>Add your delivery and return terms in one line.</p>",
+            "alignment": "left"
           }
         }
       },
       "block_order": [
         "vendor",
         "title",
+        "key-figures",
         "price",
-        "description",
         "variant-picker",
-        "size-guide",
         "quantity",
         "buy-buttons",
         "inventory",
-        "shipping",
-        "care"
+        "promise"
       ],
       "settings": {
-        "media_layout": "grid",
-        "media_ratio": "portrait",
+        "show_breadcrumbs": true,
+        "media_ratio": "square",
         "sticky_info": true,
+        "color_scheme": "scheme_1"
+      }
+    },
+    "details": {
+      "type": "product-details",
+      "blocks": {
+        "about": {
+          "type": "description",
+          "settings": {
+            "heading": "About this product"
+          }
+        },
+        "specs": {
+          "type": "specs",
+          "settings": {
+            "heading": "Full specification",
+            "metafield_key": "table"
+          }
+        },
+        "in-the-box": {
+          "type": "in-the-box",
+          "settings": {
+            "heading": "In the box"
+          }
+        },
+        "downloads": {
+          "type": "downloads",
+          "settings": {
+            "heading": "Manuals and downloads"
+          }
+        },
+        "shipping": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Delivery and returns",
+            "content": "<p>Say how fast you ship, what it costs and how returns work.</p>"
+          }
+        },
+        "warranty": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Warranty",
+            "content": "<p>Say how long your warranty lasts and how to claim it.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "about",
+        "specs",
+        "in-the-box",
+        "downloads",
+        "shipping",
+        "warranty"
+      ],
+      "settings": {
         "color_scheme": "scheme_1"
       }
     },
     "related": {
       "type": "product-recommendations",
       "settings": {
-        "heading": "Goes well with",
+        "heading": "Compare with",
         "heading_size": "h2",
         "products_to_show": 4,
         "columns": 4,
@@ -102,6 +144,7 @@
   },
   "order": [
     "main",
+    "details",
     "related"
   ]
 }
