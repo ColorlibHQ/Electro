@@ -1,5 +1,7 @@
 # Changelog
 
+All notable changes to the Electro Shopify theme.
+
 ## 1.0.1 — 2026-12-30
 
 ### Fixed
@@ -18,8 +20,6 @@
 - The search button sat outside its field on the search page.
 - The password page showed the full store header, menu and cart.
 - Two settings held values Shopify can reject on upload.
-
-All notable changes to the Electro Shopify theme.
 
 ## [1.0.0] — 2026-09-18
 
