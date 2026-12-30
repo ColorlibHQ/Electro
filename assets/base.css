@@ -518,6 +518,7 @@ input[type='number'].quantity__input {
 
 .card {
   position: relative;
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   width: calc(100% - var(--card-overlap));
@@ -584,6 +585,14 @@ input[type='number'].quantity__input {
 }
 
 .swatch--more { font-size: var(--text-xs); color: rgb(var(--color-text) / 0.74); }
+
+/* Narrow cards: the button moves up to the stock line, so a long price keeps the full width. */
+@container (max-width: 15.5rem) {
+  .card__buy { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .card__buy > div { display: contents; }
+  .card__buy .price { grid-column: 1 / -1; grid-row: 2; }
+  .card__buy .quick-add__toggle { grid-column: 2; width: 2.25rem; height: 2.25rem; }
+}
 
 /* The cart button on a card. With several variants it opens them above the price. */
 .quick-add__toggle {
@@ -971,6 +980,7 @@ body:has(dialog.drawer[open]) { overflow: hidden; }
 .promo__copy .price { font-weight: 600; }
 .promo__figure { font-size: 3.25rem; }
 .promo__figure .figure__unit { max-width: 8rem; }
+.promo--small .figure__unit { display: block; max-width: none; margin: 0.5rem 0 0; }
 
 .promo--large .promo__media { min-height: 17rem; }
 .promo--large .promo__title { font-size: var(--text-h1); }
@@ -1367,7 +1377,7 @@ product-gallery { position: relative; display: block; min-width: 0; scroll-margi
   .product__info--sticky { position: sticky; top: calc(var(--header-height, 0px) + 1rem); }
 }
 
-.product__info { padding: clamp(1rem, 2vw, 1.5rem); border: 1px solid rgb(var(--color-border)); border-radius: var(--radius-media); background-color: rgb(var(--color-panel)); }
+.product__info { container-type: inline-size; padding: clamp(1rem, 2vw, 1.5rem); border: 1px solid rgb(var(--color-border)); border-radius: var(--radius-media); background-color: rgb(var(--color-panel)); }
 product-info { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
 .product__title { margin: 0; }
 .product__info .eyebrow a { display: inline-block; padding-block: 0.15rem; }
@@ -1387,6 +1397,10 @@ product-info > .shopify-block:empty { display: none; }
 .key-figures dt { font-size: var(--text-sm); color: rgb(var(--color-text) / 0.74); }
 .key-figures .figure { font-size: 1.875rem; white-space: nowrap; }
 .key-figures .figure__unit { margin-inline-start: 0.2rem; font-size: var(--text-sm); }
+
+@container (max-width: 25rem) {
+  .key-figures:has(> :nth-child(4)) { grid-template-columns: 1fr 1fr; }
+}
 
 /* The rows under the product: title on the left, content on the right. */
 .section--details { padding-block: 0 var(--grid-gap); }

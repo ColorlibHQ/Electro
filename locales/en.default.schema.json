@@ -82,7 +82,7 @@
           }
         },
         "color_scheme": {
-          "label": "Color scheme"
+          "label": "Colour scheme"
         }
       },
       "blocks": {
@@ -161,7 +161,7 @@
           "label": "“View all” label"
         },
         "color_scheme": {
-          "label": "Color scheme"
+          "label": "Colour scheme"
         }
       },
       "blocks": {
@@ -273,7 +273,7 @@
           }
         },
         "color_scheme": {
-          "label": "Color scheme"
+          "label": "Colour scheme"
         }
       },
       "blocks": {
@@ -309,7 +309,7 @@
       "name": "Product details",
       "settings": {
         "color_scheme": {
-          "label": "Color scheme"
+          "label": "Colour scheme"
         }
       },
       "presets": {
@@ -575,7 +575,7 @@
           }
         },
         "color_scheme": {
-          "label": "Color scheme"
+          "label": "Colour scheme"
         }
       },
       "blocks": {
@@ -669,7 +669,7 @@
           "label": "Colour scheme"
         },
         "nav_color_scheme": {
-          "label": "Color scheme of the second row"
+          "label": "Colour scheme of the second row"
         }
       }
     },
@@ -960,7 +960,7 @@
           "info": "Leave empty to link to the product."
         },
         "color_scheme": {
-          "label": "Color scheme"
+          "label": "Colour scheme"
         }
       },
       "blocks": {
@@ -1698,7 +1698,7 @@
   },
   "settings_schema": {
     "colors": {
-      "name": "Colors",
+      "name": "Colours",
       "settings": {
         "color_schemes": {
           "definition": {
@@ -1836,7 +1836,7 @@
         },
         "card_show_specs": {
           "label": "Show key specs",
-          "info": "Reads the product metafield specs.highlights, a list of short texts. Three are shown in the grid, all of them in the list view."
+          "info": "Reads the product metafield specs.highlights, a list of short texts. Three are shown in the grid, up to six in the list view."
         },
         "card_show_rating": {
           "label": "Show product rating",
