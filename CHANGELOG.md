@@ -2,7 +2,7 @@
 
 All notable changes to the Electro Shopify theme.
 
-## Unreleased
+## 2.0.1 — 2026-12-31
 
 ### Fixed
 - Unit prices read "$12.00 per 100 ml". The spaces around the amount were missing.
